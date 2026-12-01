@@ -1,0 +1,19 @@
+# Banco PostgreSQL usado pela segunda versão da solução (TCC, capítulo 9).
+# Uso: copie .env.example para .env, ajuste a senha e rode `docker compose up -d`.
+services:
+  postgres:
+    image: postgres:16
+    container_name: pg_tendencia
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-tendencia_mercado}
+      POSTGRES_USER: ${PGUSER:-tcc}
+      POSTGRES_PASSWORD: ${PGPASSWORD:?defina PGPASSWORD no arquivo .env}
+    ports:
+      - "${PGPORT:-5433}:5432"
+    volumes:
+      - pg_tendencia_dados:/var/lib/postgresql/data
+      - ./sql:/sql:ro   # scripts disponíveis dentro do contêiner em /sql
+
+volumes:
+  pg_tendencia_dados:
