@@ -15292,12 +15292,12 @@ table _Medidas
 		lineageTag: 4e1fbad7-349a-4113-9269-d765104e9afc
 
 	measure '001.3 - Quantidade Produzida (ABPA + IBGE)' =
-			-- produção em kg: ABPA onde existe; nos meses sem ABPA (2025 em diante), IBGE x fator ABPA/IBGE
-			VAR _ultimaABPA = CALCULATE ( MAX ( fProducaoABPA[Data] ), REMOVEFILTERS ( dCalendario ) )
+			-- produção em kg: ABPA/ABIEC até o último ano COMPLETO (todos os estados); depois, IBGE x fator ABPA/IBGE
+			-- (a aba Bovino de 2024 tem só 10 UFs e por isso é substituída pelo IBGE ajustado)
+			VAR _ultimaABPA = CALCULATE ( MAX ( fProducaoABPA[Data] ), fProducaoABPA[Ano Completo] = TRUE (), REMOVEFILTERS ( dCalendario ) )
 			RETURN
 			SUMX ( VALUES ( dCalendario[Início do Mês] ),
-			    VAR _abpa = [001- Quantidade Produzida]
-			    RETURN IF ( ISBLANK ( _abpa ) && dCalendario[Início do Mês] > _ultimaABPA, [001.2 - Produção IBGE Ajustada], _abpa )
+			    IF ( dCalendario[Início do Mês] <= _ultimaABPA, [001- Quantidade Produzida], [001.2 - Produção IBGE Ajustada] )
 			)
 		formatString: #,0
 		displayFolder: Produção ABPA

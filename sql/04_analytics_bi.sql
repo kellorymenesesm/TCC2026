@@ -535,15 +535,25 @@ WHERE p._arquivo = 'Producao_MAPA/01_2019_03_2025.xlsx' AND d.classificacao IS N
 
 -- Produção (Producao_Brasil.xlsx) e projeção de preços ---------------------------------
 CREATE OR REPLACE VIEW analytics."fProducaoABPA" AS
-SELECT ano AS "Ano", mes AS "Mês", staging.fn_num(valor_de_producao_r)::float8 AS "Valor de Produção (R$)",
-       staging.fn_num(quantidade_produzida_ton)::float8 AS "Quantidade Produzida (ton)", produto AS "Produto",
-       estado_uf AS "Estado (UF)", staging.fn_num(pct_participacao_dos_estados)::float8 AS "% Participação dos estados",
-       staging.fn_mes(mes)::float8 AS "NumMês", make_date(ano::int, staging.fn_mes(mes), 1) AS "Data",
-       CASE _aba WHEN 'Frango' THEN 'FRANGO' WHEN 'Suíno' THEN 'SUÍNO' ELSE 'BOVINO' END AS "Classificação",
-       CASE _aba WHEN 'Frango' THEN 'Projeção' ELSE 'Anual Consolidado' END AS "Tipo de Fonte",
+SELECT p.ano AS "Ano", p.mes AS "Mês", staging.fn_num(p.valor_de_producao_r)::float8 AS "Valor de Produção (R$)",
+       staging.fn_num(p.quantidade_produzida_ton)::float8 AS "Quantidade Produzida (ton)", p.produto AS "Produto",
+       p.estado_uf AS "Estado (UF)", staging.fn_num(p.pct_participacao_dos_estados)::float8 AS "% Participação dos estados",
+       staging.fn_mes(p.mes)::float8 AS "NumMês", make_date(p.ano::int, staging.fn_mes(p.mes), 1) AS "Data",
+       CASE p._aba WHEN 'Frango' THEN 'FRANGO' WHEN 'Suíno' THEN 'SUÍNO' ELSE 'BOVINO' END AS "Classificação",
+       CASE p._aba WHEN 'Frango' THEN 'Projeção' ELSE 'Anual Consolidado' END AS "Tipo de Fonte",
        'CARNE'::text AS "SubClassificação", 'Abpa'::text AS "Fonte", 'Acabado'::text AS "Natureza",
-       'Produção Acabado'::text AS "Segmento"
-FROM raw.producao_brasil;
+       'Produção Acabado'::text AS "Segmento",
+       -- ano com todos os estados: a soma das participações estaduais no mês fecha em 100% (ou 1, conforme a aba).
+       -- Em 2024 a aba Bovino traz só 10 UFs (88% da produção); esse ano não serve de referência nem de total nacional.
+       coalesce(cob.completo, false) AS "Ano Completo"
+FROM raw.producao_brasil p
+LEFT JOIN (
+    SELECT _aba, ano,
+           bool_and(abs(s - 100) <= 1 OR abs(s - 1) <= 0.01) AS completo
+    FROM (SELECT _aba, ano, mes, sum(staging.fn_num(pct_participacao_dos_estados)) AS s
+          FROM raw.producao_brasil GROUP BY 1, 2, 3) m
+    GROUP BY 1, 2
+) cob ON cob._aba = p._aba AND cob.ano = p.ano;
 
 CREATE OR REPLACE VIEW analytics."fProj_Precos" AS
 SELECT staging.fn_data(data_captura) AS "Data Captura", mes AS "Mês", uf AS "UF", produto AS "Produto",
@@ -645,12 +655,12 @@ WHERE _aba IN ('Frango', 'Suíno', 'Bovino');
 
 -- Produção de carne pelo IBGE (Pesquisa Trimestral do Abate — peso das carcaças, mês a mês) -------------
 -- Usada no BI para a disponibilidade interna nos meses em que a ABPA não tem dado (2025 em diante).
--- "Fator ABPA/IBGE" = razão entre as duas fontes no último ano em que ambas existem (compatibiliza o nível:
+-- "Fator ABPA/IBGE" = razão entre as duas fontes no último ano COMPLETO em que ambas existem (compatibiliza o nível:
 -- a ABPA estima a produção total; o IBGE mede o abate sob inspeção). "Produção Ajustada (kg)" = IBGE x fator.
 CREATE OR REPLACE VIEW analytics."fProducaoIBGE" AS
 WITH abpa AS (
     SELECT "Classificação" AS classificacao, extract(year FROM "Data")::int AS ano, sum("Quantidade Produzida (ton)") * 1000 AS kg
-    FROM analytics."fProducaoABPA" GROUP BY 1, 2
+    FROM analytics."fProducaoABPA" WHERE "Ano Completo" GROUP BY 1, 2   -- só anos com todos os estados
 ), ibge AS (
     SELECT classificacao, extract(year FROM mes)::int AS ano, sum(peso_carcacas_kg) AS kg, count(*) AS meses
     FROM staging.abates_ibge_brasil GROUP BY 1, 2
