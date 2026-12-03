@@ -157,14 +157,30 @@ def blocos(n, h):
     return 6, 4                # séries curtas (24 a 47 meses): avaliação mais limitada
 
 
+FATOR_EXPLOSAO = 3.0   # previsão acima de 3x o maior valor já observado é considerada divergente
+
+
+def prever_seguro(f, y, h):
+    """Aplica o modelo com uma trava de sanidade, igual na seleção, no teste e na previsão final:
+    se o ajuste divergir (valor infinito, negativo numa série sem negativos ou maior que
+    FATOR_EXPLOSAO vezes o máximo do histórico), usa-se o ingênuo naquela origem.
+    Devolve (previsão, True se a trava foi acionada)."""
+    p = np.asarray(f(y, h), float)
+    nao_neg = np.all(y >= 0)
+    teto = FATOR_EXPLOSAO * np.max(np.abs(y))
+    ruim = (len(p) != h or not np.all(np.isfinite(p)) or np.any(np.abs(p) > teto)
+            or (nao_neg and np.any(p < -0.5 * np.max(np.abs(y)))))
+    if ruim:
+        return m_ingenuo(y, h), True
+    return (np.maximum(p, 0) if nao_neg else p), False
+
+
 @sem_avisos
 def avaliar(y, f, h, origens):
     """Origem rolante com horizonte completo. Devolve os pares (horizonte, real, previsto)."""
     pts = []
     for o in origens:
-        p = np.asarray(f(y[:o], h), float)
-        if len(p) != h or not np.all(np.isfinite(p)):
-            raise ValueError("previsão inválida")
+        p, _ = prever_seguro(f, y[:o], h)
         pts += [(k + 1, y[o + k], p[k]) for k in range(h)]
     return pts
 
@@ -355,7 +371,9 @@ def main():
             if not np.isfinite(sel[melhor]["smape"]):
                 print(f"  [{i}] {serie[:70]}: nenhum modelo funcionou"); continue
             try:
-                prev = np.asarray(sem_avisos(modelos[melhor])(y, H), float)
+                prev, travou = sem_avisos(prever_seguro)(modelos[melhor], y, H)
+                if travou:
+                    print(f"  [{i}] {serie[:70]}: ajuste final divergiu; usado o ingênuo")
             except Exception as e:
                 print(f"  [{i}] {serie[:70]}: falhou no ajuste final ({e})"); continue
             if grupo != "Câmbio" and np.all(y >= 0):
