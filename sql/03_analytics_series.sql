@@ -20,8 +20,15 @@ WITH precos AS (            -- preços: média mensal por série (sem contratos 
            fonte || ' | ' || serie || CASE WHEN position(produto IN serie) = 0 THEN ' | ' || produto ELSE '' END
                  || ' (' || unidade || ')' AS serie, classificacao, produto, unidade,
            avg(coalesce(valor_brl, valor_usd)) AS valor, count(*) AS n_obs, fonte
-    FROM staging.cotacoes
+    FROM (SELECT c.data, c.fonte, c.classificacao, c.produto, c.unidade, c.valor_brl, c.valor_usd, c.contrato, c.uf,
+                 -- o CEPEA passou a chamar o bezerro de MS só de "INDICADOR DO BEZERRO" em 2026: mesma série
+                 CASE WHEN c.fonte = 'CEPEA' AND c.serie = 'INDICADOR DO BEZERRO'
+                      THEN 'INDICADOR DO BEZERRO CEPEA/ESALQ - MATO GROSSO DO SUL' ELSE c.serie END AS serie
+          FROM staging.cotacoes c) cot
     WHERE contrato IS NULL AND data IS NOT NULL AND coalesce(valor_brl, valor_usd) > 0
+      -- suíno vivo: o indicador é publicado por praça; a série mensal usa a de SP (a do histórico longo),
+      -- em vez da média de praças que entram e saem da coleta
+      AND NOT (fonte = 'CEPEA' AND produto = 'Suíno Vivo' AND coalesce(uf, '') <> 'SP')
     GROUP BY 1, 3, 4, 5, 6, 9
 ),
 cambio AS (
