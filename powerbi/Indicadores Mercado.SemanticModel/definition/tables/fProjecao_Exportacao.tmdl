@@ -1,0 +1,151 @@
+table fProjecao_Exportacao
+	lineageTag: beb8f913-d761-4233-9cee-c74fa439ccc5
+
+	column 'Data Captura'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 99b23435-7685-4527-b87f-3bc77e4343b2
+		summarizeBy: none
+		sourceColumn: Data Captura
+
+		variation Variation
+			isDefault
+			relationship: a962eb84-68ae-4306-b4cb-1eefbfa7296c
+			defaultHierarchy: LocalDateTable_5038a12a-4479-449b-99b7-f8b0c72ff567.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d2f690e-9ee5-46ae-ad00-2809af5b6373
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: string
+		lineageTag: ba62532b-7b0f-4419-90e8-8d5d90315bec
+		summarizeBy: none
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: a9f7e169-6cf2-4cdb-a89b-dfd4baa46478
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Volume
+		dataType: double
+		lineageTag: 91e6e783-11d1-43e6-a3cd-dea9186b4d09
+		summarizeBy: sum
+		sourceColumn: Volume
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Fonte
+		dataType: string
+		lineageTag: 464e16f8-5d93-4868-b6d8-6aa0ead3c512
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação
+		dataType: string
+		lineageTag: 62bd7984-009f-456c-ad4d-f00bbbb01a83
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubClassificação
+		dataType: string
+		lineageTag: 0b8ce657-283c-49e9-8910-b650d541f075
+		summarizeBy: none
+		sourceColumn: SubClassificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Motivos
+		dataType: string
+		lineageTag: 99d33419-049e-4954-b383-bc20d87761ec
+		summarizeBy: none
+		sourceColumn: Motivos
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumMês
+		dataType: string
+		lineageTag: c58834e3-899b-45be-8a77-79fcc634f039
+		summarizeBy: none
+		sourceColumn: NumMês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2fbdb3e9-349a-4738-9dbf-46de379d455e
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Tipo de Fonte'
+		dataType: string
+		lineageTag: 60b69267-0235-445b-9e3f-136e4dd6c571
+		summarizeBy: none
+		sourceColumn: Tipo de Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Motivo
+		dataType: string
+		lineageTag: 146c6723-4a9f-4826-8940-0b7cfcceeaeb
+		summarizeBy: none
+		sourceColumn: Motivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Natureza
+		dataType: string
+		lineageTag: c88ca3c8-8116-4814-9617-b6cb80b9dcf9
+		summarizeBy: none
+		sourceColumn: Natureza
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: 41ccf7ad-915b-465a-9551-89d43f394d57
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fProjecao_Exportacao = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="fProjecao_Exportacao"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

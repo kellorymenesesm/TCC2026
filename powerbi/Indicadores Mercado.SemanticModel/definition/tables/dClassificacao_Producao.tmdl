@@ -1,0 +1,33 @@
+table dClassificacao_Producao
+	lineageTag: dd32ac82-ec40-400b-8bbb-aefdea8d655f
+
+	column Produto
+		dataType: string
+		lineageTag: 37ce25cd-42c2-46b9-a733-940324b3ad6f
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação
+		dataType: string
+		lineageTag: 0db0b6c0-453b-4e72-9e13-9a453dc84116
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dClassificacao_Producao = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="dClassificacao_Producao"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

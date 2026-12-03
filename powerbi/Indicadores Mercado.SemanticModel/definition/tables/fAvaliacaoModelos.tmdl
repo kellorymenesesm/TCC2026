@@ -1,0 +1,129 @@
+table fAvaliacaoModelos
+	lineageTag: 6770b129-8b4d-432b-86c8-74f4584e6176
+
+	column Série
+		dataType: string
+		lineageTag: 2d80f329-9a97-461a-8a10-9f6479c064dd
+		summarizeBy: none
+		sourceColumn: Série
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grupo
+		dataType: string
+		lineageTag: 0b72bbf7-f4b8-4c4a-a772-e54982f83eb5
+		summarizeBy: none
+		sourceColumn: Grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação
+		dataType: string
+		lineageTag: 782a6aaa-ea99-4d86-908e-9377f983d589
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modelo
+		dataType: string
+		lineageTag: 1850b02b-ca5b-4823-86e3-6d8c965f2055
+		summarizeBy: none
+		sourceColumn: Modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'sMAPE (%)'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 3368db3e-39e0-4466-bd25-ad8cff5feb8f
+		summarizeBy: sum
+		sourceColumn: sMAPE (%)
+
+		annotation SummarizationSetBy = Automatic
+
+	column MAE
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 704b65ce-5555-4577-802c-8c823e84b414
+		summarizeBy: sum
+		sourceColumn: MAE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pontos Validados'
+		dataType: int64
+		formatString: 0
+		lineageTag: df534cd2-0bc8-4a79-b5f9-fa584dd69bcd
+		summarizeBy: sum
+		sourceColumn: Pontos Validados
+
+		annotation SummarizationSetBy = Automatic
+
+	column Escolhido
+		dataType: boolean
+		lineageTag: 9c9f164d-0548-4de0-9b95-03a3d5c328f7
+		summarizeBy: none
+		sourceColumn: Escolhido
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meses de Histórico'
+		dataType: int64
+		formatString: 0
+		lineageTag: d907ddd2-207a-4b23-8820-6df1388e7af0
+		summarizeBy: sum
+		sourceColumn: Meses de Histórico
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Início Histórico'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 7f5b5c6a-8ca4-4725-89ed-debf1f7a2a6e
+		summarizeBy: none
+		sourceColumn: Início Histórico
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fim Histórico'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 6bff4111-4798-4ef8-8c85-02a311d94315
+		summarizeBy: none
+		sourceColumn: Fim Histórico
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Rodada
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: 76fddbad-821d-45af-8a7a-d0bec3e9fe22
+		summarizeBy: none
+		sourceColumn: Rodada
+
+		variation Variação
+			isDefault
+			relationship: 1a55c93f-1129-4898-a2e5-3136cbc4d97f
+			defaultHierarchy: LocalDateTable_c0d7f88a-a804-4669-84eb-81eb17cfd33e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fAvaliacaoModelos = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="fAvaliacaoModelos"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

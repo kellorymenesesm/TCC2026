@@ -1,0 +1,169 @@
+table fAbatesIBGE_UF
+	lineageTag: f286bf29-f1d1-4442-901c-ba9e88555287
+
+	column Estado
+		dataType: string
+		lineageTag: 57db5777-6843-46f9-806c-83e82088b5ce
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Escopo
+		dataType: string
+		lineageTag: ba560d23-5158-42fc-a086-17de499b92d6
+		summarizeBy: none
+		sourceColumn: Escopo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: double
+		lineageTag: 266ff20d-f777-4ddb-82ec-72d0641ef6f8
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Trimestre
+		dataType: string
+		lineageTag: 1f962a39-ebbf-4b75-873b-43f555918307
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: string
+		lineageTag: 34f3d891-ed1f-4504-a784-adad5623802c
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Numero Mês'
+		dataType: string
+		lineageTag: 64680ac0-b6ae-4c1d-87e6-8af62cbc6f24
+		summarizeBy: none
+		sourceColumn: Numero Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação
+		dataType: string
+		lineageTag: 8a21c7cc-f93d-43ac-9bf0-d3fbf022cc30
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Chave = [Ano] & LEFT([Trimestre], 1) & LEFT([Numero Mês], 1)
+		lineageTag: 33086590-b208-414a-8dde-6555884d7113
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Classificação Mercado' = IF([Classificação] = "Frango", "Frango", IF([Classificação] = "Bovino", "Bovino", IF([Classificação] = "Suíno", "Suíno")))
+		lineageTag: da1fcbad-8307-4902-b757-c00e1cfe03c3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data = ```
+			DATE(
+			    [Ano], 
+			    (VALUE(LEFT([Caracteres_Unicode], 1)) - 1) * 3 + VALUE([Caracteres_UnicodeMês]), 
+			    1
+			)
+			```
+		formatString: dd-mm-yyyy
+		lineageTag: 02257ba8-26cf-4229-bf60-545553a992e5
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 33dae463-c5cc-4a45-818a-5073b6e0cdb8
+			defaultHierarchy: LocalDateTable_37d51039-4d10-449a-8df7-37a220ae29ed.'Hierarquia de datas'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Caracteres_Unicode = UNICHAR(UNICODE([Trimestre]))
+		lineageTag: 3a972aec-f601-4663-9b88-2abffbd08c0b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Caracteres_UnicodeMês = UNICHAR(UNICODE(fAbatesIBGE_UF[Numero Mês]))
+		lineageTag: ddc8bc43-93a2-426e-ad62-9053c42abe95
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubClassificação
+		dataType: string
+		lineageTag: 4a2eedf3-dd30-44e4-bd90-19692cfd6060
+		summarizeBy: none
+		sourceColumn: SubClassificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: ccbcb397-39f6-4b2f-b379-e46743ae4cde
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Fonte'
+		dataType: string
+		lineageTag: ebaa8cde-5323-4476-9929-a3d81dd88060
+		summarizeBy: none
+		sourceColumn: Tipo de Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fonte
+		dataType: string
+		lineageTag: 3c0b48c0-d6c6-4afb-8b8a-b13cca39b7f5
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Natureza
+		dataType: string
+		lineageTag: e76cae6c-0eb8-4a40-9c43-0e0d87be21d8
+		summarizeBy: none
+		sourceColumn: Natureza
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: e138a15c-5f91-40b4-8636-2c4cc5484cbb
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fAbatesIBGE_UF = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="fAbatesIBGE_UF"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

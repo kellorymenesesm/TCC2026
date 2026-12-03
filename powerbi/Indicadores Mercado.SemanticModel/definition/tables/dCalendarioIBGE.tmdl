@@ -1,0 +1,104 @@
+table dCalendarioIBGE
+	lineageTag: 6a616ec6-462b-483f-af8b-b8a025d877ae
+
+	column Data
+		dataType: dateTime
+		formatString: d/m/yyyy
+		lineageTag: a4e8e434-6298-49c0-b4a1-69e218850ad3
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: e9251fcc-c273-45bf-a311-7e69c2542969
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trimestre do Ano'
+		dataType: int64
+		formatString: 0
+		lineageTag: 43ba782a-ae86-4574-9d34-8a6c77263624
+		summarizeBy: sum
+		sourceColumn: Trimestre do Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Número do Mês no Trimestre'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e532b85-7f79-44f6-a291-de21cc91e5d6
+		summarizeBy: sum
+		sourceColumn: Número do Mês no Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeMes = ```
+			
+			    LOOKUPVALUE(
+			        dCalendario[Nome Curto do Mês],
+			        dCalendario[Mês], MONTH([Data])
+			    )
+			```
+		lineageTag: c224132e-1d4a-42af-85aa-2e8f27f49462
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Chave = [Ano] & [Trimestre do Ano] & [Número do Mês no Trimestre]
+		lineageTag: 58ca40bb-b3a1-40b0-8d3b-beafc1dcb40b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCalendarioIBGE = m
+		mode: import
+		queryGroup: Dimensões
+		source = ```
+				let
+				    // Definir a data de início e fim
+				    DataInicio = #date(1997, 1, 1),
+				    DataFim = #date(2035, 12, 31),
+				
+				    // Criar a lista de datas
+				    ListaDatas = List.Dates(DataInicio, Number.From(DataFim - DataInicio) + 1, #duration(1, 0, 0, 0)),
+				
+				    // Converter a lista em tabela
+				    TabelaDatas = Table.FromList(ListaDatas, Splitter.SplitByNothing(), {"Data"}),
+				
+				    // Ajustar tipo da coluna Data
+				    TipoCorreto = Table.TransformColumnTypes(TabelaDatas, {{"Data", type date}}),
+				
+				    // Adicionar colunas auxiliares
+				    AdicionaAno = Table.AddColumn(TipoCorreto, "Ano", each Date.Year([Data]), Int64.Type),
+				    AdicionaTrimestre = Table.AddColumn(AdicionaAno, "Trimestre do Ano", each Date.QuarterOfYear([Data]), Int64.Type),
+				    AdicionaNumMes = Table.AddColumn(AdicionaTrimestre, "Mês", each Date.Month([Data]), Int64.Type),
+				
+				    // Calcular o número do mês dentro do trimestre
+				    AdicionaMesTrimestre = Table.AddColumn(AdicionaNumMes, "Número do Mês no Trimestre", each 
+				        let Mes = [Mês] 
+				        in if Mes = 1 or Mes = 4 or Mes = 7 or Mes = 10 then 1 
+				           else if Mes = 2 or Mes = 5 or Mes = 8 or Mes = 11 then 2 
+				           else 3, 
+				        Int64.Type
+				    ),
+				
+				    // Remover a coluna "Mês" se não for necessária
+				    RemoveMes = Table.RemoveColumns(AdicionaMesTrimestre, {"Mês"})
+				
+				in
+				    RemoveMes
+				```
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

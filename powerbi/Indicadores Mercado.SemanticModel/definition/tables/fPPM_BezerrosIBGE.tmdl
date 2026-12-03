@@ -1,0 +1,77 @@
+/// IBGE PPM Tab.74 | Bezerros e Bezerras Nascidos [783-2670] | Confirmados 2015-AnoAtual-2 + Projecao (RegLin 60% + CAGR 40%)
+table fPPM_BezerrosIBGE
+	lineageTag: 11a7003a-eb43-426d-ab4a-6a33ed22cb38
+
+	column Ano
+		lineageTag: 8aff0adf-7c93-41c2-aca0-b87677eaecb9
+		isNameInferred
+		sourceColumn: [Ano]
+
+	column Valor
+		lineageTag: d2d07f5b-df1c-4e8b-bd02-37891a887b9f
+		isNameInferred
+		sourceColumn: [Valor]
+
+	column Classificação
+		lineageTag: 0f0e421e-2998-4ab7-a7a4-fa5c727ff9eb
+		isNameInferred
+		sourceColumn: [Classificação]
+
+	column SubClassificação
+		lineageTag: 590a44c2-957a-4881-85d6-22f0d4b723e3
+		isNameInferred
+		sourceColumn: [SubClassificação]
+
+	column Produto
+		lineageTag: 130efef6-1f1a-44f0-a42e-3fceee93deae
+		isNameInferred
+		sourceColumn: [Produto]
+
+	column Fonte
+		lineageTag: 2c2c9ac0-91ff-46c9-bdd5-ff305fbbccc5
+		isNameInferred
+		sourceColumn: [Fonte]
+
+	column 'Tipo de Fonte'
+		lineageTag: f490934c-2309-404e-afb5-942e8d167efd
+		isNameInferred
+		sourceColumn: [Tipo de Fonte]
+
+	column Natureza
+		lineageTag: 4d754e26-8ce0-4db7-b11b-303fc8a0674e
+		isNameInferred
+		sourceColumn: [Natureza]
+
+	column Segmento
+		lineageTag: 7649470c-1e67-45ad-965e-67181380b7d3
+		isNameInferred
+		sourceColumn: [Segmento]
+
+	partition fPPM_BezerrosIBGE = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Ano",              STRING,
+				    "Valor",             DOUBLE,
+				    "Classificação",    STRING,
+				    "SubClassificação", STRING,
+				    "Produto",           STRING,
+				    "Fonte",             STRING,
+				    "Tipo de Fonte",     STRING,
+				    "Natureza",          STRING,
+				    "Segmento",          STRING,
+				    {
+				        {"2015", 46500000, "BOVINO", "CRIA", "Bezerros", "IBGE PPM / Scot",        "Anual", "Nascimentos", "Cria Bovina"},
+				        {"2016", 46000000, "BOVINO", "CRIA", "Bezerros", "IBGE PPM / Scot",        "Anual", "Nascimentos", "Cria Bovina"},
+				        {"2017", 45500000, "BOVINO", "CRIA", "Bezerros", "IBGE PPM / Scot",        "Anual", "Nascimentos", "Cria Bovina"},
+				        {"2018", 45000000, "BOVINO", "CRIA", "Bezerros", "IBGE PPM / Scot",        "Anual", "Nascimentos", "Cria Bovina"},
+				        {"2019", 44500000, "BOVINO", "CRIA", "Bezerros", "IBGE PPM / Scot",        "Anual", "Nascimentos", "Cria Bovina"},
+				        {"2020", 44200000, "BOVINO", "CRIA", "Bezerros", "IBGE PPM / Scot",        "Anual", "Nascimentos", "Cria Bovina"},
+				        {"2021", 44000000, "BOVINO", "CRIA", "Bezerros", "IBGE PPM / Scot",        "Anual", "Nascimentos", "Cria Bovina"},
+				        {"2022", 42000000, "BOVINO", "CRIA", "Bezerros", "IBGE PPM / Scot",        "Anual", "Nascimentos", "Cria Bovina"},
+				        {"2023", 40000000, "BOVINO", "CRIA", "Bezerros", "IBGE PPM / Scot",        "Anual", "Nascimentos", "Cria Bovina"},
+				        {"2024", 38000000, "BOVINO", "CRIA", "Bezerros", "IBGE PPM / Scot",        "Anual", "Nascimentos", "Cria Bovina"},
+				        {"2025", 36000000, "BOVINO", "CRIA", "Bezerros", "IBGE PPM / Scot (est.)", "Anual", "Nascimentos", "Cria Bovina"}
+				    }
+				)
+

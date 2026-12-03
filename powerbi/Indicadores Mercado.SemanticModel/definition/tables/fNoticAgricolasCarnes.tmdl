@@ -1,0 +1,177 @@
+table fNoticAgricolasCarnes
+	lineageTag: cdc7e302-f346-4e47-99fa-9008871daaff
+
+	column 'Data Fechamento'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 0c3be790-0b45-48e5-acf4-819e220d4ee6
+		summarizeBy: none
+		sourceColumn: Data Fechamento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Valor
+		dataType: double
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 9dd77f6e-b20f-4fd7-be6f-6e0cc79ce96e
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Fonte
+		dataType: string
+		lineageTag: 7904aa16-af58-4f13-8873-5c77c2f7a0d3
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Pagamento'
+		dataType: string
+		lineageTag: b7b69b6e-8e70-4def-9a40-ea7e3b7df3a6
+		summarizeBy: none
+		sourceColumn: Tipo Pagamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação
+		dataType: string
+		lineageTag: 9029c39f-1243-482d-9c54-ae3e08941d0a
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column UM
+		dataType: string
+		lineageTag: 35df6f81-4a11-499e-a3cf-cf0e0027fd7b
+		summarizeBy: none
+		sourceColumn: UM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Conversor
+		dataType: double
+		formatString: 0
+		lineageTag: 0c53e2fe-22d5-4441-a2cf-eaede313d8f7
+		summarizeBy: sum
+		sourceColumn: Conversor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 7f669583-df68-4da1-a1fe-b1bb8ea30882
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preço uni' = DIVIDE([Valor],[Conversor])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 7b54efe4-6143-472c-b001-e0548c017983
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: f0226bee-f233-4806-beb8-c2e7f39bdf74
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContagemDias = RANKX(ALL(fNoticAgricolasCarnes),fNoticAgricolasCarnes[Data Fechamento],,ASC,Dense)
+		formatString: 0
+		lineageTag: 81db2eb8-fe80-43d6-8113-39dd6ca13dde
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Região = IF([UF]="PR","Sul", IF([UF]="SC","Sul", IF([UF]="RS","Sul", IF([UF]="SP","Sudeste", IF([UF]="RJ","Sudeste", IF([UF]="MG","Sudeste", IF([UF]="ES","Sudeste", IF([UF]="MS","Centro-Oeste",IF([UF]="MT","Centro-Oeste", IF([UF]="GO","Centro-Oeste", IF([UF]="DF","Centro-Oeste",IF([UF]="AL","Nordeste", IF([UF]="CE","Nordeste", IF([UF]="BA","Nordeste", IF([UF]="MA","Nordeste", IF([UF]="PB","Nordeste", IF([UF]="PE","Nordeste", IF([UF]="PI","Nordeste", IF([UF]="RN","Nordeste", IF([UF]="SE","Nordeste", IF([UF]="AM","Norte", IF([UF]="AP","Norte", IF([UF]="AC","Norte", IF([UF]="PA","Norte", IF([UF]="RO","Norte", IF([UF]="RR","Norte", IF([UF]="TO","Norte", IF([UF]="EUA","Chicago"  ))))))))))))))))))))))))))))
+		lineageTag: 2371c042-2863-43aa-bd3f-7b40a344a2ac
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contrato
+		dataType: dateTime
+		formatString: yyyy-mm
+		lineageTag: 24cdecda-7b95-4303-8824-248b0593d8eb
+		summarizeBy: none
+		sourceColumn: Contrato
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Produto/UF = [Produto] &"/"&[UF]
+		lineageTag: aab6a313-aa0e-47d6-b691-b0a71be8ab50
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: 89492586-c7d1-4d40-8347-8a47e126fb0a
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Fonte'
+		dataType: string
+		lineageTag: 27e2a430-d0eb-4688-b228-ea2e4f44e57b
+		summarizeBy: none
+		sourceColumn: Tipo de Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubClassificação
+		dataType: string
+		lineageTag: 7c830ec5-2ece-473c-9880-bdba74cac3b8
+		summarizeBy: none
+		sourceColumn: SubClassificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Natureza
+		dataType: string
+		lineageTag: 070cf9e4-be61-4320-9f04-0283972e9d33
+		summarizeBy: none
+		sourceColumn: Natureza
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: 2af74909-274f-4035-90c4-47fa5c348dbf
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fNoticAgricolasCarnes = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="fNoticAgricolasCarnes"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

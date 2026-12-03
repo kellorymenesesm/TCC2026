@@ -1,0 +1,216 @@
+table fCepea
+	lineageTag: 7205b5da-4bd1-4b72-8bd7-98921a8d634b
+
+	column Data
+		dataType: dateTime
+		formatString: d/m/yyyy
+		lineageTag: 61c56167-9532-4100-911d-6b4ca7f356f3
+		summarizeBy: none
+		sourceColumn: Data
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Produto
+		dataType: string
+		lineageTag: d0310353-97a6-42e2-8215-0c10e67d7c5d
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação
+		dataType: string
+		lineageTag: 6079fdf9-af62-46e2-8f10-33dcb174996a
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column UM
+		dataType: string
+		lineageTag: 52bf06af-c001-4fd0-8d2f-e5c99f6fe59c
+		summarizeBy: none
+		sourceColumn: UM
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: ebe04ea6-e319-42fc-8340-051f779939e5
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fonte
+		dataType: string
+		lineageTag: de62e390-119f-4a58-8e1f-4d0ab4a04dee
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nível de comercialização'
+		dataType: string
+		lineageTag: 0730f383-0cee-40b0-a044-eeb7fe2ed111
+		summarizeBy: none
+		sourceColumn: Nível de comercialização
+
+		annotation SummarizationSetBy = Automatic
+
+	column chave = [Data] & [Produto]
+		lineageTag: 4cb9510f-fac2-429f-9952-7ef4f3d5c90e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column contagem = ```
+			
+			    RANKX(
+			        ALL(fCepea),
+			        [data],,ASC,Dense
+			    )
+			```
+		formatString: 0
+		lineageTag: 968b26e4-6a04-464e-abc7-b1632de4db44
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Região = IF([UF]="PR","Sul", IF([UF]="SC","Sul", IF([UF]="RS","Sul", IF([UF]="SP","Sudeste", IF([UF]="RJ","Sudeste", IF([UF]="MG","Sudeste", IF([UF]="ES","Sudeste", IF([UF]="MS","Centro-Oeste",IF([UF]="MT","Centro-Oeste", IF([UF]="GO","Centro-Oeste", IF([UF]="DF","Centro-Oeste",IF([UF]="AL","Nordeste", IF([UF]="CE","Nordeste", IF([UF]="BA","Nordeste", IF([UF]="MA","Nordeste", IF([UF]="PB","Nordeste", IF([UF]="PE","Nordeste", IF([UF]="PI","Nordeste", IF([UF]="RN","Nordeste", IF([UF]="SE","Nordeste", IF([UF]="AM","Norte", IF([UF]="AP","Norte", IF([UF]="AC","Norte", IF([UF]="PA","Norte", IF([UF]="RO","Norte", IF([UF]="RR","Norte", IF([UF]="TO","Norte", IF([UF]="EUA","Chicago"  ))))))))))))))))))))))))))))
+		lineageTag: 469822c6-1482-4725-8137-755435536b9c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto/UF = [Produto] &"/"&[UF]
+		lineageTag: 6e86c07c-e7f6-43db-9d84-6678b4802cb2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preço uni' = DIVIDE([Valor R$],[Conversor])
+		lineageTag: 3a913ebd-27d0-4573-bca4-d843b1d178a3
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Produdo/UM = [Produto] & "/" & [UM]
+		lineageTag: 72f21a19-c7dc-4d8a-9a25-53bb049a5c8b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor R$'
+		dataType: double
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 62d51c4e-e3da-4f6a-bade-e5956846b4c1
+		summarizeBy: sum
+		sourceColumn: Valor R$
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Peso
+		dataType: double
+		lineageTag: fde602da-8700-4a54-a827-30ee505096c4
+		summarizeBy: sum
+		sourceColumn: Peso
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valor US$'
+		dataType: double
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: d8e0b990-423f-4da5-9283-240e37f449ca
+		summarizeBy: sum
+		sourceColumn: Valor US$
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Conversor
+		dataType: string
+		lineageTag: fce2d446-4e5a-4e6b-9cdc-6f8962f06e52
+		summarizeBy: none
+		sourceColumn: Conversor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado = ```
+			
+			SWITCH(
+			    TRUE(),
+			    fCepea[UF] = "MG", "Minas Gerais",
+			    fCepea[UF]  = "MS", "Mato Grosso do Sul",
+			    fCepea[UF]  = "PR", "Paraná",
+			    fCepea[UF]  = "RS", "Rio Grande do Sul",
+			    fCepea[UF]  = "SC", "Santa Catarina",
+			    fCepea[UF]  = "SP", "São Paulo",
+			    "Outro"
+			)
+			
+			```
+		lineageTag: eda261d2-5e16-4d89-9dbb-417f8d5a5146
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Fonte'
+		dataType: string
+		lineageTag: 45c4a06a-7003-4b69-a579-9422a817b12a
+		summarizeBy: none
+		sourceColumn: Tipo de Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubClassificação
+		dataType: string
+		lineageTag: b3143294-e19c-41ef-a6df-5f38a522c2bb
+		summarizeBy: none
+		sourceColumn: SubClassificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Natureza
+		dataType: string
+		lineageTag: e1845964-397d-4be8-811c-640f93e42e13
+		summarizeBy: none
+		sourceColumn: Natureza
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: f453d364-3075-424d-a133-1c4004865366
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fCepea = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="fCepea"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

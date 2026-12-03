@@ -1,0 +1,43 @@
+/// Destino da produção bovina brasileira. Parâmetros de referência ABIEC 2024. Atualizar anualmente.
+table dDestinoProd
+	lineageTag: 3a4ac32e-fef9-417c-8385-861c242b6f1a
+
+	column Destino
+		dataType: string
+		lineageTag: 9f04bba4-87b2-4ae5-963c-6ee38b50073d
+		summarizeBy: none
+		sourceColumn: Destino
+
+	column Proporcao
+		dataType: double
+		lineageTag: ea8c8a4c-5036-4ab5-9a6a-55fd0d2b983d
+		summarizeBy: none
+		sourceColumn: Proporcao
+
+	column CorHex
+		dataType: string
+		lineageTag: 6f80a3e7-f2cb-4f5a-8031-f68413e82348
+		summarizeBy: none
+		sourceColumn: CorHex
+
+	column Ordem
+		dataType: int64
+		lineageTag: a1120721-4543-45e5-8e5e-4411af0389cf
+		summarizeBy: none
+		sourceColumn: Ordem
+
+	partition dDestinoProd = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(
+				        {
+				            {"Mercado Interno", 0.68, "#10B981", 1},
+				            {"Exportação",      0.24, "#06B6D4", 2},
+				            {"Industrialização", 0.08, "#F59E0B", 3}
+				        },
+				        type table [Destino=text, Proporcao=number, CorHex=text, Ordem=Int64.Type]
+				    )
+				in
+				    Source
+

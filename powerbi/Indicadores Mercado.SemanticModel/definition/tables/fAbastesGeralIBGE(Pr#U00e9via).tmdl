@@ -1,0 +1,143 @@
+table fAbastesGeralIBGE(Prévia)
+	lineageTag: 8c61999a-d77e-4cb8-98c2-c2a9b20b4894
+
+	column Valor
+		dataType: double
+		lineageTag: d75c4b42-906e-4dfe-a8e9-e21b6add0835
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Numero Mês'
+		dataType: string
+		lineageTag: 1565ac3b-2f0a-41bc-baf4-b33378ac53eb
+		summarizeBy: none
+		sourceColumn: Numero Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: string
+		lineageTag: 12cbe01a-f228-4dd6-9ad4-e24cd6b89cbf
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Chave = [Ano] & LEFT([Trimestre], 1) & LEFT([Numero Mês], 1)
+		lineageTag: 66747ec5-35cb-4ac7-bbf7-b61e282f150b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Caracteres_Unicode = UNICHAR(UNICODE([Trimestre]))
+		dataType: int64
+		formatString: 0
+		lineageTag: c24299f5-dc44-45f7-9b52-a9aa73ff9921
+		summarizeBy: sum
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data = ```
+			DATE(
+			    [Ano], 
+			    (VALUE(LEFT([Caracteres_Unicode], 1)) - 1) * 3 + VALUE([Numero Mês]), 
+			    1
+			)
+			```
+		formatString: dd-mm-yyyy
+		lineageTag: 42e4451e-65a8-4da9-a9bc-c5b4234eb270
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 5b70b0ba-74b3-4f3f-8425-b05e231b6571
+			defaultHierarchy: LocalDateTable_452c579f-afc2-4842-96d7-c5dc846c97cf.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Trimestre
+		dataType: string
+		lineageTag: 7e0afdbf-ea55-4402-b296-8e6f1eccaa7b
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação
+		dataType: string
+		lineageTag: d87aa823-525d-4bc2-a83c-1a56811bd4ba
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubClassificação
+		dataType: string
+		lineageTag: c8cae724-1b9b-464e-ae15-bf1a67cd2b9f
+		summarizeBy: none
+		sourceColumn: SubClassificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: e9d20673-b58b-414a-80ef-b9f850958251
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Fonte'
+		dataType: string
+		lineageTag: 85449973-cecf-4461-8f38-19bd6eee358b
+		summarizeBy: none
+		sourceColumn: Tipo de Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fonte
+		dataType: string
+		lineageTag: 252578f0-0667-40b9-bebb-1bed3f5fca92
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Natureza
+		dataType: string
+		lineageTag: db986ded-4903-46c9-9fe4-4d86a9cbcbcf
+		summarizeBy: none
+		sourceColumn: Natureza
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: 8e2addc8-24dc-48bf-8c94-18760c5cbdc0
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fAbastesGeralIBGE(Prévia) = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="fAbastesGeralIBGE(Prévia)"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

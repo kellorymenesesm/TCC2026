@@ -1,0 +1,60 @@
+table tParametroPeriodo
+	lineageTag: 6c6b6ec5-649a-4d5b-a74f-497b50e4dc97
+
+	column Meses
+		formatString: 0
+		lineageTag: 855057c4-7c9f-4ad4-ac84-17b08beab27b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Meses]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Label
+		lineageTag: 543b9557-ef76-43fe-800c-5fa64a8df39a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Label]
+
+		annotation SummarizationSetBy = Automatic
+
+	column LabCurto
+		lineageTag: 508d9e39-8d55-452a-adef-5adfe2784477
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [LabCurto]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contexto
+		lineageTag: 733ccffc-582b-4cce-b313-c1a32962ae23
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Contexto]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		formatString: 0
+		lineageTag: 4d9b5191-4871-4d31-8331-90f2ee469dfb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tParametroPeriodo = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Meses", INTEGER, "Label", STRING, "LabCurto", STRING, "Contexto", STRING, "Ordem", INTEGER,
+				    {
+				        { 12,  "12 Meses",            "12M", "Tático · padrão CEPEA/HN Agro para TAF e tendência", 1 },
+				        { 24,  "24 Meses",            "24M", "Tático-estratégico · janela SCOT Consultoria",        2 },
+				        { 60,  "5 Anos (60 Meses)",   "5A",  "Ciclo padrão · CEPEA/Farmnews: 1-2 ciclos completos", 3 },
+				        { 120, "10 Anos (120 Meses)", "10A", "Histórico longo prazo · Embrapa/pesquisa acadêmica",  4 }
+				    }
+				)
+
+	annotation PBI_Id = e08ad3a26eee4c8ca0546fdc95bf33b6
+

@@ -1,0 +1,131 @@
+table fAbatesMAPA_SIF
+	lineageTag: 77044631-d054-4028-9008-f0abd48cd27d
+
+	column Mês/Ano
+		dataType: dateTime
+		formatString: d-m-yyyy
+		lineageTag: 9695f367-14c5-42e2-93ea-b6784b35eaa4
+		summarizeBy: none
+		sourceColumn: Mês/Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column UF
+		dataType: string
+		lineageTag: 1a3fbe2f-bbaa-4cc6-be33-0d8e85b9ff1a
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantidade de Animais'
+		dataType: double
+		lineageTag: d96f5907-7723-40ec-bf23-5bedd06c1bab
+		summarizeBy: sum
+		sourceColumn: Quantidade de Animais
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Classificação
+		dataType: string
+		lineageTag: 7ee8a56d-9bcf-458d-875f-ce78081d3c69
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Região = IF([UF]="PR","Sul", IF([UF]="SC","Sul", IF([UF]="RS","Sul", IF([UF]="SP","Sudeste", IF([UF]="RJ","Sudeste", IF([UF]="MG","Sudeste", IF([UF]="ES","Sudeste", IF([UF]="MS","Centro-Oeste",IF([UF]="MT","Centro-Oeste", IF([UF]="GO","Centro-Oeste", IF([UF]="DF","Centro-Oeste",IF([UF]="AL","Nordeste", IF([UF]="CE","Nordeste", IF([UF]="BA","Nordeste", IF([UF]="MA","Nordeste", IF([UF]="PB","Nordeste", IF([UF]="PE","Nordeste", IF([UF]="PI","Nordeste", IF([UF]="RN","Nordeste", IF([UF]="SE","Nordeste", IF([UF]="AM","Norte", IF([UF]="AP","Norte", IF([UF]="AC","Norte", IF([UF]="PA","Norte", IF([UF]="RO","Norte", IF([UF]="RR","Norte", IF([UF]="TO","Norte", IF([UF]="EUA","Chicago"  ))))))))))))))))))))))))))))
+		lineageTag: dad62b2b-a812-4d4e-a68a-6b718b79b1e0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto/UF = [Classificação] &"/"&[UF]
+		lineageTag: d13fb63b-0e59-4272-b408-d69fea3c79bd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contagem = ```
+			
+			    RANKX(
+			        ALL(fAbatesMAPA_SIF),
+			        [Mês/Ano],,
+			        ASC,
+			        Dense
+			    )
+			```
+		formatString: 0
+		lineageTag: 7008bf4c-cc16-4153-85f8-95f455a0dbe1
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubClassificação
+		dataType: string
+		lineageTag: 437dea7a-6d80-4ca3-952b-fea9abf9e470
+		summarizeBy: none
+		sourceColumn: SubClassificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: d31b6956-1031-4163-a9c8-ed69f357622b
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Fonte'
+		dataType: string
+		lineageTag: e0b7b0e4-075a-40ed-8c96-468a716c62f4
+		summarizeBy: none
+		sourceColumn: Tipo de Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fonte
+		dataType: string
+		lineageTag: d3003c80-2ebf-4d01-b6ca-b79f367e03c5
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Natureza
+		dataType: string
+		lineageTag: 00ee30d0-9d6f-4469-9ab3-ea1a927501bd
+		summarizeBy: none
+		sourceColumn: Natureza
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: 885cb4a9-9a0a-4017-ab3e-b9f2aedfd8ab
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fAbatesMAPA_SIF = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="fAbatesMAPA_SIF"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

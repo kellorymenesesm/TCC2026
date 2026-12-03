@@ -1,0 +1,51 @@
+table dComposicaoRebanho
+	lineageTag: f94ccda8-9de0-4c0c-8165-3e2a331bad7e
+
+	column Categoria
+		dataType: string
+		lineageTag: fcb04fae-c698-4cba-99fb-20777a466e9d
+		summarizeBy: none
+		sourceColumn: Categoria
+
+	column CategoriaLabel
+		dataType: string
+		lineageTag: d063076d-63d9-4424-b42d-0b43b227e472
+		summarizeBy: none
+		sourceColumn: CategoriaLabel
+
+	column Proporcao
+		dataType: double
+		lineageTag: c826aebb-30e0-45d0-bc73-1232b345c3bf
+		summarizeBy: none
+		sourceColumn: Proporcao
+
+	column CorHex
+		dataType: string
+		lineageTag: 6c0ffff0-b7f6-492d-9b20-f6e5bf195d30
+		summarizeBy: none
+		sourceColumn: CorHex
+
+	column Ordem
+		dataType: int64
+		lineageTag: 642b73ff-c7d8-4ad2-bab2-676392466867
+		summarizeBy: none
+		sourceColumn: Ordem
+
+	partition dComposicaoRebanho = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(
+				        {
+				            {"VacasReproducao", "Vacas reprodução",       0.365, "#10B981", 1},
+				            {"BoiGordo",       "Boi gordo / terminação", 0.240, "#06B6D4", 2},
+				            {"Bezerros",       "Bezerros (até 1 ano)",   0.171, "#F59E0B", 3},
+				            {"Recria",         "Recria (1-2 anos)",       0.133, "#3B82F6", 4},
+				            {"Touros",         "Touros reprodutores",     0.024, "#8B5CF6", 5},
+				            {"Outros",         "Outros",                  0.067, "#6B7280", 6}
+				        },
+				        type table [Categoria=text, CategoriaLabel=text, Proporcao=number, CorHex=text, Ordem=Int64.Type]
+				    )
+				in
+				    Source
+

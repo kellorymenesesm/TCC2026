@@ -1,0 +1,57 @@
+table AuxAlojamentoFrango
+	lineageTag: c566139e-fe37-4265-86b1-c65afdcc7e5d
+
+	column Ano
+		dataType: string
+		lineageTag: e75e2350-0315-4e14-b8ee-ddb87a7ed095
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: string
+		lineageTag: 8ae53eb2-50e0-4583-8c59-1d11230630dc
+		summarizeBy: none
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 81d7568e-5013-4e71-af5b-9d35480904c0
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantidade
+		dataType: string
+		lineageTag: 6c5141c6-705c-4f4b-88bb-21a3cce632c1
+		summarizeBy: none
+		sourceColumn: Quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column fatores_relevantes
+		dataType: string
+		lineageTag: 7fbf1fc5-fdc0-410d-a6c3-15d1497114a2
+		summarizeBy: none
+		sourceColumn: fatores_relevantes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AuxAlojamentoFrango = m
+		mode: import
+		queryGroup: Alojamento
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="AuxAlojamentoFrango"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

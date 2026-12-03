@@ -1,0 +1,37 @@
+/// Tabela de eixo desconectada para os Indicadores Estruturais do Ciclo Pecuário. Usar a coluna [Indicador] como linhas no visual Tabela + medidas SCICLO Valor/Meta/Status como colunas. Ordenar por [Id]. Não possui relacionamento com nenhuma tabela fato.
+table tEixo_CicloPec
+	lineageTag: dc4734c4-4b91-4242-a96f-9252c5a78c79
+
+	column Id
+		lineageTag: 8832c18b-6a3f-484c-853a-83238fb923f6
+		isNameInferred
+		sourceColumn: [Id]
+
+	column Indicador
+		lineageTag: 376fcbc8-c5aa-4101-866d-d1b9ba887b80
+		isNameInferred
+		sourceColumn: [Indicador]
+
+	column Grupo
+		lineageTag: 128a6b4d-9c6d-4b49-804e-fb50bf1d3b21
+		isNameInferred
+		sourceColumn: [Grupo]
+
+	partition tEixo_CicloPec = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Id",        INTEGER,
+				    "Indicador", STRING,
+				    "Grupo",     STRING,
+				    {
+				        {1, "% Fêmeas Abate",    "Indicadores Estruturais"},
+				        {2, "Rel. Bez/BG",       "Indicadores Estruturais"},
+				        {3, "Escala Frigor.",    "Indicadores Estruturais"},
+				        {4, "Prod. Bezerros",    "Indicadores Estruturais"},
+				        {5, "Abate Total Bov.",  "Indicadores Estruturais"},
+				        {6, "Peso Méd. Carcaça", "Indicadores Estruturais"},
+				        {7, "Produção Carne",    "Indicadores Estruturais"}
+				    }
+				)
+

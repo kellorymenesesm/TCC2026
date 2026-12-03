@@ -1,0 +1,73 @@
+table dGeral
+	lineageTag: f7ea6bbf-7147-4a6d-a447-aa532bdd4550
+
+	column Classificação
+		dataType: string
+		lineageTag: 0d4ca1d1-ecc0-4770-8b92-82feb01f04f2
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubClassificação
+		dataType: string
+		lineageTag: c2221e4b-a6e0-4497-9ead-dabdaf8a7625
+		summarizeBy: none
+		sourceColumn: SubClassificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: 4c14ceef-65d3-4597-8a03-d567d306db85
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Fonte'
+		dataType: string
+		lineageTag: 1a927779-045d-4d52-8c04-aa90095f3adb
+		summarizeBy: none
+		sourceColumn: Tipo de Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fonte
+		dataType: string
+		lineageTag: 9b9c2e43-7890-46b4-bbb6-26ede6872820
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Natureza
+		dataType: string
+		lineageTag: 39c707ae-a44f-4a5c-97bc-886564f5b7da
+		summarizeBy: none
+		sourceColumn: Natureza
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: a602a489-bf74-4250-be37-b0c53021af73
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dGeral = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Classificação = _t, SubClassificação = _t, Produto = _t, #"Tipo de Fonte" = _t, Fonte = _t, Natureza = _t, Segmento = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Classificação", type text}, {"SubClassificação", type text}, {"Produto", type text}, {"Tipo de Fonte", type text}, {"Fonte", type text}, {"Natureza", type text}, {"Segmento", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

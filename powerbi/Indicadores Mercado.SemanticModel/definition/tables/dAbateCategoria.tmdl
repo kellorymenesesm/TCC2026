@@ -1,0 +1,45 @@
+/// Dimensão auxiliar para o visual Abate por Categoria Animal. Mapeamento Produto IBGE → label + cor + ordem.
+table dAbateCategoria
+	lineageTag: 2be81fc3-a232-4c6d-b1b2-57f933f13734
+
+	column Produto
+		dataType: string
+		lineageTag: 32c0a686-2a6c-459d-ace3-4e96f8a15fa0
+		summarizeBy: none
+		sourceColumn: Produto
+
+	column CategoriaLabel
+		dataType: string
+		lineageTag: 6c1ab803-4905-4601-8eb9-9daffd69730b
+		summarizeBy: none
+		sourceColumn: CategoriaLabel
+
+	column CorHex
+		dataType: string
+		lineageTag: ec194a37-a4c0-4120-9783-7a796ced3094
+		summarizeBy: none
+		sourceColumn: CorHex
+
+	column Ordem
+		dataType: int64
+		lineageTag: 40ba9bd5-3a5e-4458-bd84-dfb1db822add
+		summarizeBy: none
+		sourceColumn: Ordem
+
+	partition dAbateCategoria = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(
+				        {
+				            {"Boi Gordo", "Boi",     "#10B981", 1},
+				            {"Vaca",      "Vaca",    "#EF4444", 2},
+				            {"Novilho",   "Novilho", "#06B6D4", 3},
+				            {"Novilha",   "Novilha", "#F59E0B", 4},
+				            {"Bezerro",   "Bezerro", "#3B82F6", 5}
+				        },
+				        type table [Produto=text, CategoriaLabel=text, CorHex=text, Ordem=Int64.Type]
+				    )
+				in
+				    Source
+

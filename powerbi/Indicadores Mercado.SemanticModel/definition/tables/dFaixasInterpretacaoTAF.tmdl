@@ -1,0 +1,50 @@
+/// Tabela de referência com faixas de interpretação da TAF por fase do ciclo pecuário. Fonte: ABIEC/CEPEA.
+table dFaixasInterpretacaoTAF
+	lineageTag: 85e50143-6ea4-493d-9890-91ae2dafe3d8
+
+	column TaxaAbate
+		dataType: string
+		lineageTag: f6410e14-1dff-4424-9174-ef5b9c9d39f4
+		summarizeBy: none
+		sourceColumn: TaxaAbate
+
+	column Fase
+		dataType: string
+		lineageTag: 875dd807-8693-4d6f-b967-e4e49586dcfa
+		summarizeBy: none
+		sourceColumn: Fase
+
+	column StatusLabel
+		dataType: string
+		lineageTag: dc65dd5a-7b76-442f-bb14-c65c0f367049
+		summarizeBy: none
+		sourceColumn: StatusLabel
+
+	column StatusCor
+		dataType: string
+		lineageTag: bdae9854-8dde-474e-bde7-f3135e3ac8e7
+		summarizeBy: none
+		sourceColumn: StatusCor
+
+	column Ordem
+		dataType: int64
+		lineageTag: 506637f0-0c25-4729-af0f-8dedebeed63b
+		summarizeBy: none
+		sourceColumn: Ordem
+
+	partition dFaixasInterpretacaoTAF = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(
+				        {
+				            {"< 35%",       "Expansão",      "✓ Ideal",   "#10B981", 1},
+				            {"35% – 40%",  "Pico / Neutro", "Estável",   "#06B6D4", 2},
+				            {"40% – 47%",  "Contração",     "⚠ Alerta",  "#F59E0B", 3},
+				            {"> 47%",       "Fundo",         "🔴 Crítico",  "#EF4444", 4}
+				        },
+				        type table [TaxaAbate=text, Fase=text, StatusLabel=text, StatusCor=text, Ordem=Int64.Type]
+				    )
+				in
+				    Source
+

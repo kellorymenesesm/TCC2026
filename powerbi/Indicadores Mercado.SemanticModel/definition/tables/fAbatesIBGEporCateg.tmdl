@@ -1,0 +1,166 @@
+table fAbatesIBGEporCateg
+	lineageTag: aca072d2-af30-42ec-b99a-3df34af7239b
+
+	column Trimestre
+		dataType: string
+		lineageTag: 878f6e1e-b6e4-4954-8e1a-72f96e5464ab
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: string
+		lineageTag: 9992e68f-7212-4afd-9c20-131e75f029a8
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Numero Mês'
+		dataType: string
+		lineageTag: a04e2e3e-cd31-4131-ba9e-9fa2f0ed16be
+		summarizeBy: none
+		sourceColumn: Numero Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_classif
+		dataType: string
+		lineageTag: cc897bb3-2091-457f-9286-36448c41d904
+		summarizeBy: none
+		sourceColumn: sub_classif
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 35680dd5-471b-4991-bd4e-b5894b105003
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: double
+		lineageTag: fc7fc3eb-7ca7-4d0d-96fd-0cf715d083e2
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Escopo
+		dataType: string
+		lineageTag: 9ee2bd7a-9361-4873-bed9-c3455a6d2c21
+		summarizeBy: none
+		sourceColumn: Escopo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação
+		dataType: string
+		lineageTag: b1da2486-86e3-4d8f-b2a0-0617ce48f6c1
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubClassificação
+		dataType: string
+		lineageTag: 72cf412a-8974-4cff-b063-38484a20b80c
+		summarizeBy: none
+		sourceColumn: SubClassificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: 8271cf12-e9c4-406a-aed9-8ea5dfd28a08
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Fonte'
+		dataType: string
+		lineageTag: 085cdeb3-b36c-4bb9-a22e-d3a602192a04
+		summarizeBy: none
+		sourceColumn: Tipo de Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fonte
+		dataType: string
+		lineageTag: 0d4e9288-f22a-4ac7-9f40-d7d67cca34fd
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Natureza
+		dataType: string
+		lineageTag: 38e459df-5c92-4766-9e3e-c08bda01f96d
+		summarizeBy: none
+		sourceColumn: Natureza
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: f51c1b5e-8e3e-4cd3-80cd-58d9c32951fa
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data = ```
+			DATE(
+			    [Ano], 
+			    (VALUE(LEFT([Caracteres_Unicode], 1)) - 1) * 3 + VALUE([Caracteres_UnicodeMês]), 
+			    1
+			)
+			```
+		lineageTag: bd766ab3-d6df-44e0-8114-57fdf0c4041e
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 3c001671-f5c8-4d84-88be-98d6de2262ff
+			defaultHierarchy: LocalDateTable_8c7255b3-b376-4892-99cf-4b8d61749bca.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Caracteres_Unicode = UNICHAR(UNICODE([Trimestre]))
+		lineageTag: 4a97bfcf-ae3f-43ce-a999-4001521004f2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Caracteres_UnicodeMês = UNICHAR(UNICODE(fAbatesIBGEporCateg[Numero Mês]))
+		lineageTag: a6a5eddb-a220-481a-aaec-dc7967ba393d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Chave = [Ano] & LEFT([Trimestre], 1) & LEFT([Numero Mês], 1)
+		lineageTag: 84651a0e-80f4-40a5-9ba3-f86a16a98e39
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fAbatesIBGEporCateg = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="fAbatesIBGEporCateg"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

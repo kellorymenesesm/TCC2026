@@ -1,0 +1,53 @@
+table 'Parâmetro Ciclo Pecuário'
+	lineageTag: b467b5b5-62c3-49cd-9c38-a302ae1ac80a
+
+	column 'Parâmetro Ciclo Pecuário'
+		lineageTag: 43f9507f-5775-4a95-831d-01b61585dffb
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parâmetro Ciclo Pecuário Pedido'
+
+		relatedColumnDetails
+			groupByColumn: 'Parâmetro Ciclo Pecuário Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parâmetro Ciclo Pecuário Campos'
+		isHidden
+		lineageTag: 15351a2d-08c6-49d3-ae16-7213ea58a930
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parâmetro Ciclo Pecuário Pedido'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parâmetro Ciclo Pecuário Pedido'
+		isHidden
+		formatString: 0
+		lineageTag: b870a316-0b65-499d-9e51-41765e9af704
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Parâmetro Ciclo Pecuário' = calculated
+		mode: import
+		source =
+				{
+				    ("Label % Fêmeas Abate", NAMEOF('_Medidas'[Label % Fêmeas Abate]), 0),
+				    ("Label Abate Total Bov", NAMEOF('_Medidas'[Label Abate Total Bov]), 1),
+				    ("Label Escala Frigor", NAMEOF('_Medidas'[Label Escala Frigor]), 2),
+				    ("Label Peso Méd Carcaça", NAMEOF('_Medidas'[Label Peso Méd Carcaça]), 3),
+				    ("Label Prod Bezerros", NAMEOF('_Medidas'[Label Prod Bezerro/Novilho(a)]), 4),
+				    ("Label Produção Carne kt", NAMEOF('_Medidas'[Label Produção Carne kt]), 5),
+				    ("Label Rel Bez BG", NAMEOF('_Medidas'[Label Rel Bez BG]), 6)
+				}
+
+	annotation PBI_Id = 2ca4f2a3468e4804846e7ff69ce8a620
+

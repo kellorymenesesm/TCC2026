@@ -1,0 +1,220 @@
+table fPrevisoes
+	lineageTag: 9aaf59bf-1ef7-46d4-9908-a1a515d52a4c
+
+	measure 'Valor Real' =
+			-- valor observado; mostra só os últimos 36 meses antes da previsão e exige uma série selecionada
+			VAR _ult = CALCULATE ( MAX ( fPrevisoes[Data] ), REMOVEFILTERS ( dCalendario ), REMOVEFILTERS ( fPrevisoes[Data] ), fPrevisoes[Tipo] = "Real" )
+			VAR _fim = MAX ( fPrevisoes[Data] )
+			RETURN
+			    IF (
+			        HASONEVALUE ( dSeriePrevisao[Série] ) && _fim >= EDATE ( _ult, -35 ),
+			        CALCULATE ( SUM ( fPrevisoes[Valor] ), fPrevisoes[Tipo] = "Real" )
+			    )
+		formatString: #,0.00
+		displayFolder: Previsões
+		lineageTag: 20898893-c952-456b-8bb2-611927cee5a2
+
+	measure 'Valor Previsto' =
+			-- previsão do modelo; no último mês real repete o valor real para a linha sair ligada
+			VAR _ult = CALCULATE ( MAX ( fPrevisoes[Data] ), REMOVEFILTERS ( dCalendario ), REMOVEFILTERS ( fPrevisoes[Data] ), fPrevisoes[Tipo] = "Real" )
+			VAR _prev = CALCULATE ( SUM ( fPrevisoes[Valor] ), fPrevisoes[Tipo] = "Previsão" )
+			RETURN
+			    IF (
+			        HASONEVALUE ( dSeriePrevisao[Série] ),
+			        IF (
+			            NOT ISBLANK ( _prev ),
+			            _prev,
+			            IF (
+			                MAX ( fPrevisoes[Data] ) = _ult,
+			                CALCULATE ( SUM ( fPrevisoes[Valor] ), fPrevisoes[Tipo] = "Real" )
+			            )
+			        )
+			    )
+		formatString: #,0.00
+		displayFolder: Previsões
+		lineageTag: 01af11a3-c24f-4e6e-8270-32178bcce26c
+
+	measure 'Faixa Inferior (80%)' = IF ( HASONEVALUE ( dSeriePrevisao[Série] ), SUM ( fPrevisoes[Limite Inferior] ) )
+		formatString: #,0.00
+		displayFolder: Previsões
+		lineageTag: 5b2fc1fe-af51-4632-95f3-5cfae0ab0e75
+
+	measure 'Faixa Superior (80%)' = IF ( HASONEVALUE ( dSeriePrevisao[Série] ), SUM ( fPrevisoes[Limite Superior] ) )
+		formatString: #,0.00
+		displayFolder: Previsões
+		lineageTag: 02a96aad-1c26-465d-a16a-9b90b401bfdc
+
+	measure 'Modelo da Série' = SELECTEDVALUE ( dSeriePrevisao[Modelo Escolhido], "Selecione uma série" )
+		displayFolder: Previsões
+		lineageTag: 08b392b4-e8a9-4577-9bbd-33c977a103a8
+
+	measure 'Erro da Série (sMAPE)' = DIVIDE ( SELECTEDVALUE ( dSeriePrevisao[Erro Validação (%)] ), 100 )
+		formatString: 0.0%
+		displayFolder: Previsões
+		lineageTag: 507e9479-fa5b-468b-b4f0-550ee4ed6294
+
+	measure 'Confiabilidade da Série' = SELECTEDVALUE ( dSeriePrevisao[Confiabilidade], "-" )
+		displayFolder: Previsões
+		lineageTag: 3720b3dc-1487-4ad3-b391-eb983b6e2e56
+
+	measure 'Último Valor Real' =
+			VAR _ult = CALCULATE ( MAX ( fPrevisoes[Data] ), REMOVEFILTERS ( dCalendario ), REMOVEFILTERS ( fPrevisoes[Data] ), fPrevisoes[Tipo] = "Real" )
+			RETURN
+			    IF (
+			        HASONEVALUE ( dSeriePrevisao[Série] ),
+			        CALCULATE ( SUM ( fPrevisoes[Valor] ), REMOVEFILTERS ( dCalendario ), REMOVEFILTERS ( fPrevisoes[Data] ), fPrevisoes[Tipo] = "Real", fPrevisoes[Data] = _ult )
+			    )
+		formatString: #,0.00
+		displayFolder: Previsões
+		lineageTag: e9893494-706d-450f-a164-86211c67f93d
+
+	measure 'Previsão Final do Horizonte' =
+			VAR _max = CALCULATE ( MAX ( fPrevisoes[Data] ), REMOVEFILTERS ( dCalendario ), REMOVEFILTERS ( fPrevisoes[Data] ), fPrevisoes[Tipo] = "Previsão" )
+			RETURN
+			    IF (
+			        HASONEVALUE ( dSeriePrevisao[Série] ),
+			        CALCULATE ( SUM ( fPrevisoes[Valor] ), REMOVEFILTERS ( dCalendario ), REMOVEFILTERS ( fPrevisoes[Data] ), fPrevisoes[Tipo] = "Previsão", fPrevisoes[Data] = _max )
+			    )
+		formatString: #,0.00
+		displayFolder: Previsões
+		lineageTag: 3624c335-70b9-44e9-b7ab-8f5f2ff53cfc
+
+	measure 'Variação Prevista (%)' = DIVIDE ( [Previsão Final do Horizonte] - [Último Valor Real], [Último Valor Real] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Previsões
+		lineageTag: 001cdad4-da64-423c-9d95-8b0a23b1d021
+
+	column Data
+		dataType: dateTime
+		formatString: mmm/yyyy
+		lineageTag: b91a836a-82b5-4be1-9b13-d8343b8455ea
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Série
+		dataType: string
+		lineageTag: 577d883a-4d45-4c6a-acb7-7cb4cec89d80
+		summarizeBy: none
+		sourceColumn: Série
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grupo
+		dataType: string
+		lineageTag: 8172626e-9cfa-4869-9c67-6d62ce3756fe
+		summarizeBy: none
+		sourceColumn: Grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação
+		dataType: string
+		lineageTag: 58335f7e-f082-4d40-ba3a-b70c14e4f2e1
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: d349a777-6270-4c19-9f6e-c44c01515ae6
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidade
+		dataType: string
+		lineageTag: 19670e08-cd2d-4715-82ae-94a9fa575d23
+		summarizeBy: none
+		sourceColumn: Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fonte
+		dataType: string
+		lineageTag: caeee9a7-55e0-4465-adcf-f94e9f1fbb4b
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 35bf3b04-ebea-4388-9631-a5dbb2d31f3f
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: double
+		formatString: #,0.00
+		lineageTag: de8486d7-e2cf-48e8-9491-2c187218612f
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Limite Inferior'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c01dba60-6a6e-4173-922b-7fd3d201f368
+		summarizeBy: sum
+		sourceColumn: Limite Inferior
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Limite Superior'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6496cab0-43bd-42cf-b19d-7e859760feed
+		summarizeBy: sum
+		sourceColumn: Limite Superior
+
+		annotation SummarizationSetBy = Automatic
+
+	column Horizonte
+		dataType: int64
+		formatString: 0
+		lineageTag: d8e9a381-20ef-4524-97e2-41565a33403f
+		summarizeBy: none
+		sourceColumn: Horizonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modelo
+		dataType: string
+		lineageTag: 45fb4db8-cf7e-430f-a7d2-d6feacbbbd51
+		summarizeBy: none
+		sourceColumn: Modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Erro Validação (%)'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 02e9aeaa-2d9f-4517-bab8-27dfd475bdcc
+		summarizeBy: none
+		sourceColumn: Erro Validação (%)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fPrevisoes = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="fPrevisoes"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

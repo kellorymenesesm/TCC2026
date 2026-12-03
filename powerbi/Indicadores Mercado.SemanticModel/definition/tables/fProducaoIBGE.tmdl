@@ -1,0 +1,97 @@
+table fProducaoIBGE
+	lineageTag: 9b7f0b54-5caa-4a1d-9095-eabbdc6400a7
+
+	column Data
+		dataType: dateTime
+		formatString: mmm/yyyy
+		lineageTag: a1b049ea-a5db-4a75-ace0-bee6bb41966d
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Classificação
+		dataType: string
+		lineageTag: d5617eec-b9ed-40f6-a516-bf08319c3db9
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: 97edf0ef-5fa3-4ffb-b3a6-2fbc8b569618
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Peso Carcaças (kg)'
+		dataType: double
+		formatString: #,0
+		lineageTag: ba80ba61-d6ed-450e-849d-69629d89d25d
+		summarizeBy: sum
+		sourceColumn: Peso Carcaças (kg)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Animais Abatidos'
+		dataType: double
+		formatString: #,0
+		lineageTag: f57cac16-30f9-434e-a6c2-4e712b1e7403
+		summarizeBy: sum
+		sourceColumn: Animais Abatidos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fator ABPA/IBGE'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 39b55c9d-a78c-4d2e-a1f3-924cb0c282d9
+		summarizeBy: none
+		sourceColumn: Fator ABPA/IBGE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Base do Fator'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f337505-31ae-4b27-b82b-cba35978cc4c
+		summarizeBy: none
+		sourceColumn: Ano Base do Fator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Produção Ajustada (kg)'
+		dataType: double
+		formatString: #,0
+		lineageTag: c236238c-924b-4305-a9c9-5d42395e3d0d
+		summarizeBy: sum
+		sourceColumn: Produção Ajustada (kg)
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fonte
+		dataType: string
+		lineageTag: 06ad4b92-e9ad-47a8-b208-139f55afa42a
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fProducaoIBGE = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="fProducaoIBGE"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

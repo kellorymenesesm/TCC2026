@@ -1,0 +1,241 @@
+table fExportacaoComex
+	lineageTag: 71cbe069-38b3-4c45-ae08-7ae8bb6b440c
+
+	column Mês
+		dataType: string
+		lineageTag: ca3f1b13-f202-47aa-97dc-e5d51d1ea85d
+		summarizeBy: none
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código ISIC Classe'
+		dataType: string
+		lineageTag: 1393a192-2ea2-46c3-a720-a49fd171e763
+		summarizeBy: none
+		sourceColumn: Código ISIC Classe
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição ISIC Classe'
+		dataType: string
+		lineageTag: 97bc4856-72de-4a85-91c5-488c306ed119
+		summarizeBy: none
+		sourceColumn: Descrição ISIC Classe
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código CGCE Nível 3'
+		dataType: string
+		lineageTag: a846bfb5-e45a-449e-9e16-04a611dc9ed5
+		summarizeBy: none
+		sourceColumn: Código CGCE Nível 3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição CGCE Nível 3'
+		dataType: string
+		lineageTag: 90305d35-52b3-4973-97e8-68549e9e6fbd
+		summarizeBy: none
+		sourceColumn: Descrição CGCE Nível 3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código CUCI Item'
+		dataType: string
+		lineageTag: 717afe4f-30ea-4286-92c3-ec9694141d01
+		summarizeBy: none
+		sourceColumn: Código CUCI Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição CUCI Item'
+		dataType: string
+		lineageTag: 7d5ae9c1-af74-438f-90fe-acc51196ddf7
+		summarizeBy: none
+		sourceColumn: Descrição CUCI Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column País
+		dataType: string
+		lineageTag: dcd947fa-5821-4f66-9e05-3f4bcb519851
+		summarizeBy: none
+		sourceColumn: País
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: dd1db937-33c9-4f16-9900-dd931eb2299e
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column Via
+		dataType: string
+		lineageTag: 92208d10-d70a-4a47-b8cd-f41f6e1c7d55
+		summarizeBy: none
+		sourceColumn: Via
+
+		annotation SummarizationSetBy = Automatic
+
+	column UROrigem
+		dataType: string
+		lineageTag: 1588e0fd-be77-4da7-8ff6-888b8c78671f
+		summarizeBy: none
+		sourceColumn: UROrigem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código NCM'
+		dataType: string
+		lineageTag: de320071-aed3-417f-973e-0dea8e00f16a
+		summarizeBy: none
+		sourceColumn: Código NCM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição NCM'
+		dataType: string
+		lineageTag: 82c41fc2-bbf5-4d80-88b6-911f4780652a
+		summarizeBy: none
+		sourceColumn: Descrição NCM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor US$ FOB'
+		dataType: double
+		lineageTag: 8d623afb-c92c-476a-9942-0c1c622b40cc
+		summarizeBy: sum
+		sourceColumn: Valor US$ FOB
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Quilograma Líquido'
+		dataType: double
+		lineageTag: 3aa83d8c-4e11-408b-8509-77fb81e3b61d
+		summarizeBy: sum
+		sourceColumn: Quilograma Líquido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Ano
+		dataType: string
+		lineageTag: 57399b84-ed5f-498f-8593-d4a15d53a10b
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: d/m/yyyy
+		lineageTag: b49b9635-c44f-40cc-9f11-a9925df40236
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Valor Dolar'
+		dataType: double
+		lineageTag: 85c5c821-2afa-4244-9cf7-3fbd348c410d
+		summarizeBy: sum
+		sourceColumn: Valor Dolar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Classificação
+		dataType: string
+		lineageTag: 19052a66-d93d-4500-9e7e-a834bcc7eca1
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column contagem = ```
+			
+			    RANKX(
+			        ALL(fExportacaoComex),
+			        [Data],,ASC,Dense
+			    )
+			```
+		formatString: 0
+		lineageTag: 5c94eb66-d27c-4f91-85cd-8ed2450fd0cc
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Natureza
+		dataType: string
+		lineageTag: 9521d510-d399-4a2c-832d-418c205dac75
+		summarizeBy: none
+		sourceColumn: Natureza
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: 7f84d6f5-57cd-4509-8744-bdbe535503ce
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubClassificação
+		dataType: string
+		lineageTag: 29ddcb3d-45b5-40bc-be35-4663e8d948fc
+		summarizeBy: none
+		sourceColumn: SubClassificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fonte
+		dataType: string
+		lineageTag: 1564691e-26c9-4de5-8038-75de9de76748
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: 415c90b7-f8be-4858-8a16-7b640ab029cb
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Fonte'
+		dataType: string
+		lineageTag: 833eb725-f892-45ec-b314-f6a9373f5077
+		summarizeBy: none
+		sourceColumn: Tipo de Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fExportacaoComex = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="fExportacaoComex"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

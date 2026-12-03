@@ -1,0 +1,154 @@
+table fExportacao_MDIC
+	lineageTag: 0a735a01-0a30-4181-9d09-26bdb149ead3
+
+	column Classificação
+		dataType: string
+		lineageTag: 34b9e314-99d2-48ba-844c-d1258af261b4
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semana
+		dataType: string
+		lineageTag: be2cf181-8314-4f5f-bb11-a57eb9e5cc0a
+		summarizeBy: none
+		sourceColumn: Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: string
+		lineageTag: 3383670d-9c89-400a-a1a7-a45386a8c4bb
+		summarizeBy: none
+		sourceColumn: Mês
+		sortByColumn: MêsReferencia
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: 068bc1ee-33fa-4d6b-b104-33cb1296c80d
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: string
+		lineageTag: 8f394624-d141-4916-95af-15d6ec288f23
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Atributo
+		dataType: string
+		lineageTag: c25659fd-bd53-4cc0-a584-7aec82bee2b0
+		summarizeBy: none
+		sourceColumn: Atributo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: double
+		lineageTag: 0cec2b81-4090-431c-b636-8e594ce9b925
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SubClassificação
+		dataType: string
+		lineageTag: 95b16d8e-7668-4fe6-8bcd-c10cc844907d
+		summarizeBy: none
+		sourceColumn: SubClassificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Natureza
+		dataType: string
+		lineageTag: 4729dd13-93bb-4fc8-8b40-5a95124e310a
+		summarizeBy: none
+		sourceColumn: Natureza
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Fonte'
+		dataType: string
+		lineageTag: 8a9d0ce6-b2b0-42dc-a2a4-cdc77c333311
+		summarizeBy: none
+		sourceColumn: Tipo de Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fonte
+		dataType: string
+		lineageTag: 0c696c82-e432-4012-8569-84967200a075
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: 370c4568-0cef-4e39-a1ad-0c0df82cf8a4
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Coleta'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: cbe4af91-14a0-4260-b2df-24761d051638
+		summarizeBy: none
+		sourceColumn: Data de Coleta
+
+		variation Variation
+			isDefault
+			relationship: 57c36917-3a3a-4680-8d2a-39b23f78a0bf
+			defaultHierarchy: LocalDateTable_02b86649-c019-4372-b4cc-20ccf172faef.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data Mês Referencia'
+		dataType: dateTime
+		formatString: MMMM
+		lineageTag: 0e2eac4e-3460-4838-b068-baa5645f391c
+		summarizeBy: none
+		sourceColumn: Data Mês Referencia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column MêsReferencia = MONTH([Data Mês Referencia])
+		formatString: 0
+		lineageTag: 42968e07-f106-4fbb-b733-305ed56c24a7
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fExportacao_MDIC = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="fExportacao_MDIC"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

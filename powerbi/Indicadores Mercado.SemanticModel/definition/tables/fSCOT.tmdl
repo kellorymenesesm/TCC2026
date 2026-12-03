@@ -1,0 +1,207 @@
+table fSCOT
+	lineageTag: 93ed7daf-e737-4918-9772-3b30c6d36757
+
+	column Produto
+		dataType: string
+		lineageTag: e151a8e3-51fb-453c-9a0d-85d24f2250d7
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: fc4f4019-da96-4a99-8059-f6204c320dfa
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Valor
+		dataType: double
+		lineageTag: 0a362ded-372f-4623-9322-00ee6b569f80
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valor à prazo'
+		dataType: double
+		lineageTag: 92c9495e-1254-48fe-a6b7-b2b3261f3f30
+		summarizeBy: sum
+		sourceColumn: Valor à prazo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UF
+		dataType: string
+		lineageTag: d289e544-7642-45b0-b971-d19a7063db85
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column UM
+		dataType: string
+		lineageTag: 93761659-378f-4f92-9071-950632f61ad8
+		summarizeBy: none
+		sourceColumn: UM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação
+		dataType: string
+		lineageTag: bb89ed7e-9151-402e-b348-76ba0b3a0230
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meses Futuros'
+		dataType: dateTime
+		formatString: yyyy-mm
+		lineageTag: fb8b9941-53b0-4127-87bf-a558df9de355
+		summarizeBy: none
+		sourceColumn: Meses Futuros
+
+		variation Variation
+			isDefault
+			relationship: 8531e8ee-bff6-4cfa-a9a3-b49a377e8314
+			defaultHierarchy: LocalDateTable_20fde681-64fc-452d-bf25-6a0adffeb87e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column DataNegociação
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1bb742d4-7e2f-4452-be38-0076bcc0ec27
+		summarizeBy: none
+		sourceColumn: DataNegociação
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Cidade
+		dataType: string
+		lineageTag: 205a24e9-aae3-4d1c-adf0-373e2e4392cd
+		summarizeBy: none
+		sourceColumn: Cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column contagem = ```
+			
+			    RANKX(
+			        ALL(fSCOT),
+			        [data],,ASC,Dense
+			    )
+			```
+		formatString: 0
+		lineageTag: fe06eba4-4eb8-45bb-8751-9c047f8ef4a4
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Conversor
+		dataType: double
+		lineageTag: 73e7467b-960c-4428-8336-f073dcfa7fc6
+		summarizeBy: sum
+		sourceColumn: Conversor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Preço uni' = DIVIDE([Valor],[Conversor])
+		formatString: 0.00
+		lineageTag: 2f729050-4376-4a5f-ac31-4fa41eefd0ec
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto/UF = [Produto] &"/"&[UF]
+		lineageTag: f11dfb13-1425-492c-b335-9a232bb3dcf9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Região = IF([UF]="PR","Sul", IF([UF]="SC","Sul", IF([UF]="RS","Sul", IF([UF]="SP","Sudeste", IF([UF]="RJ","Sudeste", IF([UF]="MG","Sudeste", IF([UF]="ES","Sudeste", IF([UF]="MS","Centro-Oeste",IF([UF]="MT","Centro-Oeste", IF([UF]="GO","Centro-Oeste", IF([UF]="DF","Centro-Oeste",IF([UF]="AL","Nordeste", IF([UF]="CE","Nordeste", IF([UF]="BA","Nordeste", IF([UF]="MA","Nordeste", IF([UF]="PB","Nordeste", IF([UF]="PE","Nordeste", IF([UF]="PI","Nordeste", IF([UF]="RN","Nordeste", IF([UF]="SE","Nordeste", IF([UF]="AM","Norte", IF([UF]="AP","Norte", IF([UF]="AC","Norte", IF([UF]="PA","Norte", IF([UF]="RO","Norte", IF([UF]="RR","Norte", IF([UF]="TO","Norte", IF([UF]="EUA","Chicago"  ))))))))))))))))))))))))))))
+		lineageTag: 39c4ba1c-ad95-4e1d-817c-30534e0338de
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comercialização
+		dataType: string
+		lineageTag: afb93857-90ff-4dd9-8baf-4c6d7aef8022
+		summarizeBy: none
+		sourceColumn: Comercialização
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubClassificação
+		dataType: string
+		lineageTag: eb38c51f-7ce8-4ad7-a7ae-b83691eb4264
+		summarizeBy: none
+		sourceColumn: SubClassificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Fonte'
+		dataType: string
+		lineageTag: a8f9f8ef-58c7-4917-a4de-6aebcee5b730
+		summarizeBy: none
+		sourceColumn: Tipo de Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fonte
+		dataType: string
+		lineageTag: 8ef3ff6d-adbf-4c7a-a8b7-3b258789d5ac
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Natureza
+		dataType: string
+		lineageTag: 88d73d8b-4e57-46af-b4cb-065abd443426
+		summarizeBy: none
+		sourceColumn: Natureza
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: 4ab9837a-2c0e-4d37-b442-e19c34154505
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fSCOT = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="fSCOT"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

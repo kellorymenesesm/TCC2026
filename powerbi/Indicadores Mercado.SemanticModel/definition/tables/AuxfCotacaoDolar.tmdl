@@ -1,0 +1,36 @@
+table AuxfCotacaoDolar
+	lineageTag: 0f29b8f9-8380-42e9-afc2-7fb048f82667
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ae4653ad-fae9-415c-8059-3ff805f2e881
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor
+		dataType: double
+		lineageTag: 4a41f1dc-f231-4728-93b7-c69928e9a990
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition AuxfCotacaoDolar = m
+		mode: import
+		queryGroup: Auxiliares
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="AuxfCotacaoDolar"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

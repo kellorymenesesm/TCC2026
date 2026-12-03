@@ -1,0 +1,388 @@
+relationship a4a097fa-11bf-42ba-bdfa-fd74f81f1bef
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dCalendario.'Início da Semana'
+	toColumn: LocalDateTable_71aa33be-552a-4a90-aebf-9d8c18f30ec6.Date
+
+relationship 532104d1-b0b9-4c48-b9c3-d4f55d4f945e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dCalendario.'Fim da Semana'
+	toColumn: LocalDateTable_5a95d233-5879-4ec5-a98e-770d84e503a8.Date
+
+relationship 12adcba2-eadd-4764-a021-05224f629390
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dCalendario.'Início do Mês'
+	toColumn: LocalDateTable_5b2e8dc0-f225-4559-8d89-38ffa1c8ac4d.Date
+
+relationship 5ba73162-ae71-4af8-a520-1e7844fbbc88
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dCalendario.'Fim do Mês'
+	toColumn: LocalDateTable_d7a1fb6c-9e22-4df6-bbd8-b9800c1e731c.Date
+
+relationship 1a6cf4d4-5cc5-4a42-adf4-613d2ada9ce2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dCalendario.'Início do Trimestre'
+	toColumn: LocalDateTable_5fa890fc-3b50-4e35-b764-563b74779db4.Date
+
+relationship 3578e1b0-f3e5-4d4f-8f3b-96c55f633be5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dCalendario.'Final do Trimestre'
+	toColumn: LocalDateTable_68b1de98-554d-453f-b06e-05d45730a34a.Date
+
+relationship 6c828c97-f01f-4b6a-989f-0a466a71e110
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dCalendario.'Início do Ano'
+	toColumn: LocalDateTable_876bcc3c-a006-4604-a19d-9b0fef4f32b4.Date
+
+relationship 44c5d039-0d02-49d7-89ad-59d8c1cdae76
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dCalendario.'Fim do Ano'
+	toColumn: LocalDateTable_f01aa4b6-d559-4915-993d-350e693c45a8.Date
+
+relationship 5dcbea41-9e1e-1ea2-f0e6-0948fa54c559
+	fromColumn: fCepea.Data
+	toColumn: dCalendario.Data
+
+relationship 06d92767-61ed-1aab-3566-8626eeb3f480
+	fromColumn: fNoticAgricolasCarnes.'Data Fechamento'
+	toColumn: dCalendario.Data
+
+relationship 4131ea28-10df-5e98-cd4a-f05e72de9814
+	fromColumn: AuxfCotacaoDolar.Data
+	toColumn: dCalendario.Data
+
+relationship 8d30711b-154b-d352-6b98-593d451ad44a
+	fromColumn: fNoticAgricolasGraos.'Data Fechamento'
+	toColumn: dCalendario.Data
+
+relationship 273255e5-7d25-14af-b049-cf4caf4f8301
+	isActive: false
+	fromColumn: fNoticAgricolasGraos.Contrato
+	toColumn: dCalendario.Data
+
+relationship d629edbb-d628-6976-a478-1560534fc6d6
+	toCardinality: many
+	fromColumn: fInformantesIBGE.Chave
+	toColumn: dCalendarioIBGE.Chave
+
+relationship e4234675-774a-9b6e-99f8-06ad461fc4d9
+	toCardinality: many
+	fromColumn: fAbatesIBGE_UF.Chave
+	toColumn: dCalendarioIBGE.Chave
+
+relationship a7cf45c2-272d-f207-d404-c902a3e60964
+	toCardinality: many
+	fromColumn: fPesoCarcacaIBGE_UF.Chave
+	toColumn: dCalendarioIBGE.Chave
+
+relationship 4589d59c-d856-4676-f8fb-2ae799091cbe
+	fromColumn: dCalendarioIBGE.Data
+	toColumn: dCalendario.Data
+
+relationship 5a3afbe8-0512-fa03-4567-4999c49562e0
+	toCardinality: many
+	fromColumn: fAbastesGeralIBGE(Prévia).Chave
+	toColumn: dCalendarioIBGE.Chave
+
+relationship 6d0466e9-3fae-9c15-2fb1-d8d41b79d55c
+	toCardinality: many
+	fromColumn: fPesoGeralCarcacaIBGE.Chave
+	toColumn: dCalendarioIBGE.Chave
+
+relationship 5b70b0ba-74b3-4f3f-8425-b05e231b6571
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fAbastesGeralIBGE(Prévia).Data
+	toColumn: LocalDateTable_452c579f-afc2-4842-96d7-c5dc846c97cf.Date
+
+relationship 110f1984-1a42-59de-e52f-6d4733434979
+	fromColumn: fProducaoABPA.Data
+	toColumn: dCalendario.Data
+
+relationship 90cd4691-fffd-36fa-f0cb-6d180c0667aa
+	fromColumn: fExportacaoComex.Data
+	toColumn: dCalendario.Data
+
+relationship 33dae463-c5cc-4a45-818a-5073b6e0cdb8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fAbatesIBGE_UF.Data
+	toColumn: LocalDateTable_37d51039-4d10-449a-8df7-37a220ae29ed.Date
+
+relationship dd2a0b77-0043-c768-14d8-f949c65556ab
+	fromColumn: fImportacaoComex.'Data '
+	toColumn: dCalendario.Data
+
+relationship f1faaf5f-868e-79f3-c6df-035b1d06c55b
+	fromColumn: fProjecao_Producao.Data
+	toColumn: dCalendario.Data
+
+relationship 20374187-d9c0-db25-a357-87501e3b87e4
+	fromColumn: fAbatesMAPA_SIF.Mês/Ano
+	toColumn: dCalendario.Data
+
+relationship 8531e8ee-bff6-4cfa-a9a3-b49a377e8314
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fSCOT.'Meses Futuros'
+	toColumn: LocalDateTable_20fde681-64fc-452d-bf25-6a0adffeb87e.Date
+
+relationship a92b698a-834e-d003-bebb-7733310a6efb
+	fromColumn: fSCOT.Data
+	toColumn: dCalendario.Data
+
+relationship 411756eb-1822-794e-c1d7-586f15e26c1b
+	fromColumn: fProj_Precos.UF
+	toColumn: UF.UF
+
+relationship 040a56c6-96e7-3c08-35c0-cc285e634da1
+	fromColumn: fNoticAgricolasCarnes.UF
+	toColumn: UF.UF
+
+relationship d0cc5701-c604-150f-82ee-9af37944990e
+	fromColumn: fSCOT.UF
+	toColumn: UF.UF
+
+relationship 8cdc05df-ac6f-9e6d-1dfc-226271f18692
+	toCardinality: many
+	fromColumn: fAbastesGeralIBGE(Prévia).Classificação
+	toColumn: dGeral.Classificação
+
+relationship 3316436f-fb8a-1032-00c7-44797a66df39
+	toCardinality: many
+	fromColumn: fAbatesMAPA_SIF.Classificação
+	toColumn: dGeral.Classificação
+
+relationship 236c8d1c-39c5-9fc2-4459-4866f53df51a
+	toCardinality: many
+	fromColumn: fAbatesIBGE_UF.Produto
+	toColumn: dGeral.Produto
+
+relationship 8aaeaaed-6451-afbf-e243-4ce4bf42a3aa
+	toCardinality: many
+	fromColumn: fExportacao_MDIC.Classificação
+	toColumn: dGeral.Classificação
+
+relationship 8f3a13e3-c360-f671-96b1-524314a2c6a9
+	toCardinality: many
+	fromColumn: fExportacaoComex.Classificação
+	toColumn: dGeral.Classificação
+
+relationship e5733a22-53a2-56a5-623e-6f1e2cab81a5
+	toCardinality: many
+	fromColumn: fImportacaoComex.Classificação
+	toColumn: dGeral.Classificação
+
+relationship 7090c7cb-3b01-ac41-7c61-9985426fb618
+	toCardinality: many
+	fromColumn: fInformantesIBGE.Produto
+	toColumn: dGeral.Produto
+
+relationship 4b2f5013-085b-b2bb-5e97-bb1cacfd5abe
+	toCardinality: many
+	fromColumn: fPesoCarcacaIBGE_UF.Produto
+	toColumn: dGeral.Produto
+
+relationship 6a6f436e-b7e5-761d-744f-b0232e6d8f9a
+	toCardinality: many
+	fromColumn: fPesoGeralCarcacaIBGE.Classificação
+	toColumn: dGeral.Classificação
+
+relationship b7237ecb-c5f9-b508-8271-dcfe7cba22d3
+	toCardinality: many
+	fromColumn: fProducaoABPA.Classificação
+	toColumn: dGeral.Classificação
+
+relationship f063f599-918b-f876-f216-44426cdc8cf9
+	toCardinality: many
+	fromColumn: fProj_Precos.Produto
+	toColumn: dGeral.Produto
+
+relationship 1363192a-2375-ce22-0fde-e6243aa1328d
+	toCardinality: many
+	fromColumn: fProjecao_Producao.Classificação
+	toColumn: dGeral.Classificação
+
+relationship 86853024-8c3c-91b5-3440-8f1ad7e1f1a7
+	toCardinality: many
+	fromColumn: fSCOT.Produto
+	toColumn: dGeral.Produto
+
+relationship 57c36917-3a3a-4680-8d2a-39b23f78a0bf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fExportacao_MDIC.'Data de Coleta'
+	toColumn: LocalDateTable_02b86649-c019-4372-b4cc-20ccf172faef.Date
+
+relationship 1f377ce4-84f7-d076-bed6-3dbb246d052e
+	isActive: false
+	fromColumn: fNoticAgricolasCarnes.Contrato
+	toColumn: dCalendario.Data
+
+relationship 509e9bd8-13fb-0f78-06ac-e5fdf06feab2
+	isActive: false
+	fromColumn: fSCOT.DataNegociação
+	toColumn: dCalendario.Data
+
+relationship ea74786c-015e-c031-0ea9-44e51c303ada
+	fromColumn: dCalendario.Mês
+	toColumn: tEixo.Id
+
+relationship 7b8e2db6-7f6d-47bd-bfe3-80a454fd96ad
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fProjecao_Producao.'Data Captura'
+	toColumn: LocalDateTable_481eba02-5a34-4a58-84ac-d19a38a3f9db.Date
+
+relationship 94555665-7dae-4dea-8b7e-d74f8f861440
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fProjecao_DispInterna.'Data Captura'
+	toColumn: LocalDateTable_54eb78ec-6b8b-4d2d-8878-00ddad5bdb5d.Date
+
+relationship a962eb84-68ae-4306-b4cb-1eefbfa7296c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fProjecao_Exportacao.'Data Captura'
+	toColumn: LocalDateTable_5038a12a-4479-449b-99b7-f8b0c72ff567.Date
+
+relationship 22479ba2-1ce1-4674-ab66-4ff0ad0e3b8f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fProjecao_Importacao.'Data Captura'
+	toColumn: LocalDateTable_f89f9a24-a2d7-4889-ac78-edc4c76b43a8.Date
+
+relationship aa4779cb-cab2-b7cc-5b38-e7bfef0bcd9b
+	fromColumn: fProjecao_DispInterna.Data
+	toColumn: dCalendario.Data
+
+relationship 1ed7bec0-6f46-d2af-6e81-3adf39758d72
+	toCardinality: many
+	fromColumn: fProjecao_DispInterna.Classificação
+	toColumn: dGeral.Classificação
+
+relationship bae4c87c-5f73-820f-cd36-69298348bc57
+	fromColumn: fProjecao_Exportacao.Data
+	toColumn: dCalendario.Data
+
+relationship 0f03a94b-a693-033d-e4a7-83e93e53b4ad
+	toCardinality: many
+	fromColumn: fProjecao_Exportacao.Classificação
+	toColumn: dGeral.Classificação
+
+relationship 95f39a2f-60ea-1a87-b82d-bc76d2a9a5bb
+	toCardinality: many
+	fromColumn: fProjecao_Importacao.Classificação
+	toColumn: dGeral.Classificação
+
+relationship 5d5613ae-7170-0abe-2975-2d4558a4186c
+	fromColumn: fProjecao_Importacao.Data
+	toColumn: dCalendario.Data
+
+relationship 505ae95d-acb7-91eb-3ffe-b9a0226ed097
+	toCardinality: many
+	fromColumn: fCepea.Produto
+	toColumn: dGeral.Produto
+
+relationship 953a16a7-a52c-c450-bfaa-f4b3e6af5136
+	toCardinality: many
+	fromColumn: fNoticAgricolasGraos.'Tipo de Fonte'
+	toColumn: dGeral.'Tipo de Fonte'
+
+relationship 66591d33-8889-52e8-18cf-b63241a593ae
+	toCardinality: many
+	fromColumn: fNoticAgricolasCarnes.Produto
+	toColumn: dGeral.Produto
+
+relationship d1af6e2f-c17c-f6f8-149e-dcf8d51c77bf
+	fromColumn: fExportacao_MDIC.'Data Mês Referencia'
+	toColumn: dCalendario.Data
+
+relationship b2273b68-cedc-596e-46b9-2d22fa670870
+	fromColumn: fNoticAgricolasCarnes.UF
+	toColumn: UF_Comum.UF
+
+relationship c6337db7-e701-117a-b44e-d12f9c061e99
+	fromColumn: fProj_Precos.UF
+	toColumn: UF_Comum.UF
+
+relationship 07be1c04-564d-86f6-1cba-ed5d4da6bcaf
+	toCardinality: many
+	fromColumn: AuxProduto_UF.Produto
+	toColumn: dGeral.Produto
+
+relationship 6b113473-72d1-9413-ddc6-1d62ab60f164
+	fromColumn: AuxInflacao.Data
+	toColumn: dCalendario.Data
+
+relationship d449529b-5a9e-4a6e-aa8c-187fe93412de
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dCalendario.Data
+	toColumn: LocalDateTable_a611d034-290b-4027-9fdb-6a4db237473e.Date
+
+relationship 316c1708-cf29-459e-e280-0f5a8590f1c2
+	fromColumn: AuxInflacaoMensal.Data
+	toColumn: dCalendario.Data
+
+relationship c49c11c4-d040-6644-e9d6-1b3498b4a68c
+	toCardinality: many
+	fromColumn: fProj_Precos.Data
+	toColumn: dCalendario.'Início do Mês'
+
+relationship 4973b393-e791-42c0-be82-a8e45b2a862d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fProj_Precos.'Data Captura'
+	toColumn: LocalDateTable_8efecc40-d3a3-4822-aea8-71b5c46191dd.Date
+
+relationship 1e64593e-1d34-7c1e-0b39-493ce24b0a35
+	toCardinality: many
+	fromColumn: fAbatesIBGEporCateg.Produto
+	toColumn: dGeral.Produto
+
+relationship f85d6352-85ad-11fe-a27f-61a140741051
+	toCardinality: many
+	fromColumn: fAbatesIBGEporCateg.Chave
+	toColumn: dCalendarioIBGE.Chave
+
+relationship 3c001671-f5c8-4d84-88be-98d6de2262ff
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fAbatesIBGEporCateg.Data
+	toColumn: LocalDateTable_8c7255b3-b376-4892-99cf-4b8d61749bca.Date
+
+relationship 388c968f-f393-496e-86c2-179ac8752400
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dCalendario.'DT Formatada'
+	toColumn: LocalDateTable_f3f55dc5-e346-4479-ab87-8f7dae03fbc6.Date
+
+relationship 9d568ab0-eb6c-4f75-a178-406455604959
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fAPI_IBGE_Abate_UF.Data
+	toColumn: LocalDateTable_64d79050-7228-4889-bc0b-98c258140200.Date
+
+relationship 59a531b9-f6b7-6f74-0c3b-1ad7aba59a75
+	toCardinality: many
+	fromColumn: fAPI_IBGE_Abate_UF.Chave
+	toColumn: dCalendarioIBGE.Chave
+
+relationship a5b8b7de-8f83-0fb1-dad3-678c9e3e4ac9
+	toCardinality: many
+	fromColumn: fAPI_IBGE_Abate_UF.Produto
+	toColumn: dGeral.Produto
+
+relationship b4aaa57c-833b-40db-b2b9-30a6e5258589
+	fromColumn: fPrevisoes.Data
+	toColumn: dCalendario.Data
+
+relationship 51063bab-f37f-4901-9920-b45955119d0f
+	fromColumn: fPrevisoes.Série
+	toColumn: dSeriePrevisao.Série
+
+relationship eebb16d4-510f-4b86-9ebc-d9f7606d4b31
+	fromColumn: fAvaliacaoModelos.Série
+	toColumn: dSeriePrevisao.Série
+
+relationship 1a55c93f-1129-4898-a2e5-3136cbc4d97f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fAvaliacaoModelos.Rodada
+	toColumn: LocalDateTable_c0d7f88a-a804-4669-84eb-81eb17cfd33e.Date
+
+relationship 76f63316-a78b-4fb6-af0b-9b718b090892
+	fromColumn: fProducaoIBGE.Data
+	toColumn: dCalendario.Data
+
+relationship b1a464f3-9648-445c-9388-5832d04dceb7
+	toCardinality: many
+	fromColumn: fProducaoIBGE.Classificação
+	toColumn: dGeral.Classificação
+

@@ -1,0 +1,194 @@
+table tEixo
+	lineageTag: f356645f-9987-45e8-b885-9e04dfdb21f7
+
+	measure '001teixo - Proj_Preço' =
+			
+			CALCULATE(
+			    AVERAGE(fProj_Precos[Preço])
+			)
+		formatString: 0.00
+		lineageTag: 1c5d368c-8ac1-488e-97ec-6d59bd2c7d5b
+
+	measure '002teixo - Dif. Precos' =
+			CALCULATE(
+			    [001 - PreçoMedioCarnes] - [001 - Proj_Preço]
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 401ccf7e-2d36-4ee1-aed0-ace6dc8e994c
+
+	measure '003 - class Uf''steixo' =
+			
+			IF(
+			    ISBLANK([001 - PreçoMedioCarnes]),
+			    SELECTEDVALUE(UF[UF]),
+			    SELECTEDVALUE(UF[UF])
+			)
+		lineageTag: 6ffb1a74-5ef9-43c5-98f2-79c4914e2f20
+
+	measure '004 - %DifPrecosteixo' =
+			IF([001 - PreçoMedioCarnes]=BLANK(),BLANK(),
+			DIVIDE( [001 - PreçoMedioCarnes], [001 - Proj_Preço])-1)
+		lineageTag: 6680c661-f0f5-49b3-9e17-ca1b887e8e6a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '005 - Medida Preço RealCondicional ProjFuturateixo' =
+			
+			SWITCH(
+			    TRUE(),
+			    SELECTEDVALUE(dGeral[Classificação]) = "FRANGO", [001 - PreçoMedioCarnes],
+			    SELECTEDVALUE(dGeral[Classificação]) = "SUÍNO", [001 - PreçoMedioCarnes],
+			    SELECTEDVALUE(dGeral[Classificação]) = "BOVINO", [001.1 - PreçoMedioBovino],
+			    BLANK()
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a968caea-9ae3-4d15-b494-d81a2beb42f8
+
+	measure '006 - Colunas Teixo' = ```
+			
+			VAR vContexto =
+			    SELECTEDVALUE( tEixo[Id] )
+			
+			VAR vReal_fixo = 
+			    CALCULATE( [005 - Medida Preço RealCondicional ProjFuturateixo], REMOVEFILTERS( tEixo ))
+			VAR vProj_fixo = 
+			    CALCULATE( [001teixo - Proj_Preço], REMOVEFILTERS( tEixo ))
+			VAR vResultado = 
+			    SWITCH(
+			        vContexto,
+			        13, vProj_fixo,
+			        15, vReal_fixo
+			    )
+			
+			RETURN
+			    vResultado
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 3d890856-8874-4453-91d5-3323423fa8f3
+
+	measure '007 - Linha HOR' = ```
+			
+			VAR vContexto = SELECTEDVALUE(tEixo[Id])
+			
+			VAR vReal_fixo = CALCULATE([005 - Medida Preço RealCondicional ProjFuturateixo], REMOVEFILTERS(tEixo))
+			VAR vProj_fixo = CALCULATE([001teixo - Proj_Preço], REMOVEFILTERS(tEixo))
+			VAR vMaior_Valor = MAX(vReal_fixo, vProj_fixo)
+			VAR vDeslocamento = 1.1
+			
+			VAR vResultado = 
+			    IF(
+			        vContexto > 12,
+			        vMaior_Valor * vDeslocamento,
+			        BLANK()
+			    )
+			
+			RETURN
+			    vResultado
+			```
+		lineageTag: 87d31a80-18f4-4311-9f7a-59a90a8c24d4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '008 - Linha VER' = ```
+			
+			VAR vContexto = SELECTEDVALUE(tEixo[Id])
+			
+			VAR vResultado = 
+			    IF(
+			        vContexto IN {13,15},
+			        [007 - Linha HOR]
+			    )
+			
+			RETURN
+			    vResultado
+			```
+		lineageTag: 5a34d4bb-3629-425a-9a49-96320bb84ee5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '009 Rotulo Dados' = ```
+			
+			VAR vContexto = SELECTEDVALUE(tEixo[Id])
+			
+			VAR vResultado = 
+			    IF(
+			        vContexto IN {14},
+			        [007.1 - Linha HOR]
+			    )
+			
+			RETURN
+			    vResultado
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a0caab0b-b3f1-4c2b-9c4e-b4fe45447909
+
+	measure '007.1 - Linha HOR' = ```
+			
+			VAR vContexto = SELECTEDVALUE(tEixo[Id])
+			
+			VAR vReal_fixo = CALCULATE([005 - Medida Preço RealCondicional ProjFuturateixo], REMOVEFILTERS(tEixo))
+			VAR vProj_fixo = CALCULATE([001teixo - Proj_Preço], REMOVEFILTERS(tEixo))
+			VAR VDiferenca = CALCULATE([002teixo - Dif. Precos],REMOVEFILTERS(tEixo))
+			VAR vMaior_Valor = (VDiferenca)
+			VAR vDeslocamento = 1
+			
+			VAR vResultado = 
+			    IF(
+			        vContexto = 14,
+			        VDiferenca * vDeslocamento,
+			        BLANK()
+			    )
+			
+			RETURN
+			    vResultado
+			```
+		lineageTag: db657f17-cdf1-4b57-af0c-16e717066f13
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column X
+		lineageTag: b929ca5b-adc7-47e1-b3a3-aecc4999b278
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [X]
+
+		annotation SummarizationSetBy = User
+
+	column Id
+		formatString: 0
+		lineageTag: f43076f9-30d1-4bae-9e13-9cde3d261eb1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Id]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tEixo = calculated
+		mode: import
+		source = ```
+				
+				VAR vMeses = 
+				    ALL(dCalendario[Nome Curto do Mês],dCalendario[Mês])
+				
+				VAR vComplemento = 
+				    DATATABLE(
+				        "X", STRING,
+				        "Id", INTEGER,
+				        {
+				            { "Projeção", 13 },
+				            { "Diferença",14 },
+				            { "Real",     15 }
+				        }
+				    )
+				RETURN
+				    FILTER(
+				        UNION(
+				            vComplemento,
+				            vMeses
+				    ),
+				    [Id] <> BLANK()
+				)
+				```
+
+	annotation PBI_Id = 9e342002201e4198b37011f4dfb6d2dc
+

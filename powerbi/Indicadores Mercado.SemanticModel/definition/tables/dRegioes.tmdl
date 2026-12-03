@@ -1,0 +1,38 @@
+table dRegioes
+	lineageTag: 3f4ccb9e-fbda-4f6e-af97-7a4dcdcada21
+
+	column Estado
+		dataType: string
+		lineageTag: f933810d-86ee-460c-b44a-9e79df231e8f
+		summarizeBy: none
+		sourceColumn: Estado
+
+	column Regiao
+		dataType: string
+		lineageTag: f41a3f93-c10c-4d87-a14c-98f0723b5a45
+		summarizeBy: none
+		sourceColumn: Regiao
+
+	column CorHex
+		dataType: string
+		lineageTag: 5d82eb0f-0488-458f-ae6b-0db245c1d9bd
+		summarizeBy: none
+		sourceColumn: CorHex
+
+	partition dRegioes = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(
+				        {
+				            {"Rondônia","Norte","#10B981"},{"Acre","Norte","#10B981"},{"Amazonas","Norte","#10B981"},{"Roraima","Norte","#10B981"},{"Pará","Norte","#10B981"},{"Amapá","Norte","#10B981"},{"Tocantins","Norte","#10B981"},
+				            {"Maranhão","Nordeste","#F59E0B"},{"Piauí","Nordeste","#F59E0B"},{"Ceará","Nordeste","#F59E0B"},{"Rio Grande do Norte","Nordeste","#F59E0B"},{"Paraíba","Nordeste","#F59E0B"},{"Pernambuco","Nordeste","#F59E0B"},{"Alagoas","Nordeste","#F59E0B"},{"Sergipe","Nordeste","#F59E0B"},{"Bahia","Nordeste","#F59E0B"},
+				            {"Minas Gerais","Sudeste","#F97316"},{"Espírito Santo","Sudeste","#F97316"},{"Rio de Janeiro","Sudeste","#F97316"},{"São Paulo","Sudeste","#F97316"},
+				            {"Paraná","Sul","#3B82F6"},{"Santa Catarina","Sul","#3B82F6"},{"Rio Grande do Sul","Sul","#3B82F6"},
+				            {"Mato Grosso","Centro-Oeste","#06B6D4"},{"Mato Grosso do Sul","Centro-Oeste","#06B6D4"},{"Goiás","Centro-Oeste","#06B6D4"},{"Distrito Federal","Centro-Oeste","#06B6D4"}
+				        },
+				        type table [Estado=text, Regiao=text, CorHex=text]
+				    )
+				in
+				    Source
+

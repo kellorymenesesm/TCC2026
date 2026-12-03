@@ -1,0 +1,194 @@
+table fAPI_IBGE_Abate_UF
+	lineageTag: 4ffd699e-1d4a-4020-b805-57ac16149069
+
+	column Estado
+		dataType: string
+		lineageTag: 0ba41c51-44f6-4e24-b628-3471d82880ae
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Escopo
+		dataType: string
+		lineageTag: b241f85b-a4ba-477f-a1a2-827af1bdd03e
+		summarizeBy: none
+		sourceColumn: Escopo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor_Cabecas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 15f9962b-7eb1-49be-aba3-5c88ed857a78
+		summarizeBy: sum
+		sourceColumn: Valor_Cabecas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor_Peso_Carcaca
+		dataType: int64
+		formatString: #,0
+		lineageTag: 57ed2630-c996-4fda-a40e-3faaf125a5f7
+		summarizeBy: sum
+		sourceColumn: Valor_Peso_Carcaca
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: string
+		lineageTag: 15af054f-a9fd-42f3-aca2-2caa01a12af4
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 83c2d768-d9c3-4c29-a87d-c3ab3c540955
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Numero Mês'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e6ba0a7-6bc8-4cc2-a1cc-66ce70c1ddee
+		summarizeBy: sum
+		sourceColumn: Numero Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação
+		dataType: string
+		lineageTag: c14cabd1-0ddd-4dcd-9658-7a9df9755694
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Chave
+		dataType: int64
+		formatString: 0
+		lineageTag: 41fb2a4b-67cc-493d-b6a5-64e04bc7d521
+		summarizeBy: none
+		sourceColumn: Chave
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Classificação Mercado'
+		dataType: string
+		lineageTag: a86a8fb9-e9b6-46d0-b28a-dbde93b930bc
+		summarizeBy: none
+		sourceColumn: Classificação Mercado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: bc15d117-1dff-4339-84b3-5142c3047efb
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variation
+			isDefault
+			relationship: 9d568ab0-eb6c-4f75-a178-406455604959
+			defaultHierarchy: LocalDateTable_64d79050-7228-4889-bc0b-98c258140200.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Caracteres_Unicode
+		dataType: int64
+		formatString: 0
+		lineageTag: ad4d0e07-11c9-40ff-823f-d74199187c30
+		summarizeBy: sum
+		sourceColumn: Caracteres_Unicode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Caracteres_UnicodeMês
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a37cb79-dc90-476b-8366-e2ab39cbbf97
+		summarizeBy: sum
+		sourceColumn: Caracteres_UnicodeMês
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubClassificação
+		dataType: string
+		lineageTag: 59ad510f-8917-4dc0-a8d4-169d9abf1012
+		summarizeBy: none
+		sourceColumn: SubClassificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: d5fdefb4-92ec-4d9a-a449-a45967bb1674
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Fonte'
+		dataType: string
+		lineageTag: 5b1ee1bf-4f5b-487f-ab37-ecaeefd7b815
+		summarizeBy: none
+		sourceColumn: Tipo de Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fonte
+		dataType: string
+		lineageTag: fa4f384f-be22-4dd2-ba0b-64d93a3888ac
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Natureza
+		dataType: string
+		lineageTag: b5463c9f-935f-4bcf-82f5-ac2dd3adfd8b
+		summarizeBy: none
+		sourceColumn: Natureza
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: 3ee0b05d-2a02-43c8-8aeb-2da9b494180b
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nº Trimestre'
+		dataType: string
+		lineageTag: 0f6ceb0e-bb85-4fb8-b14c-8fb0ce2e545c
+		summarizeBy: none
+		sourceColumn: Nº Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fAPI_IBGE_Abate_UF = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="fAPI_IBGE_Abate_UF"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

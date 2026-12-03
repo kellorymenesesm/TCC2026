@@ -1,0 +1,177 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup AuxNotAgricolas
+
+	annotation PBI_QueryGroupOrder = 6
+
+queryGroup Auxiliares
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup Dimensões
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Fatos
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup Parâmetros
+
+	annotation PBI_QueryGroupOrder = 15
+
+queryGroup AuxIBGE
+
+	annotation PBI_QueryGroupOrder = 10
+
+queryGroup AuxIBGE\AnimaisAbatidos
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup AuxIBGE\Informantes
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup AuxIBGE\Peso
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup AuxIBGE\Referencias
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup AuxCEPEA
+
+	annotation PBI_QueryGroupOrder = 5
+
+queryGroup AuxProducaoABPA
+
+	annotation PBI_QueryGroupOrder = 11
+
+queryGroup AuxExportComex
+
+	annotation PBI_QueryGroupOrder = 14
+
+/// Importação da base Comex
+queryGroup AuxImportComex
+
+	annotation PBI_QueryGroupOrder = 12
+
+queryGroup AuxProducaoABPA\AuxiliaresABPA
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup AuxExportComex\Auxiliares
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Alojamento
+
+	annotation PBI_QueryGroupOrder = 8
+
+queryGroup AuxSCOT
+
+	annotation PBI_QueryGroupOrder = 7
+
+queryGroup AuxProjFutura_Precos
+
+	annotation PBI_QueryGroupOrder = 13
+
+queryGroup AuxDispInt_ProjFut
+
+	annotation PBI_QueryGroupOrder = 9
+
+queryGroup 'Aux Compara. Preços'
+
+	annotation PBI_QueryGroupOrder = 4
+
+annotation PBI_QueryOrder = ["fAbatesMAPA_SIF","fAbatesIBGE_UF","fAbastesGeralIBGE(Prévia)","fAbatesIBGEporCateg","fCepea","fExportacaoComex","fExportacao_MDIC","fImportacaoComex","fInformantesIBGE","fNoticAgricolasGraos","fNoticAgricolasCarnes","dCalendarioIBGE","dClassificacao_Producao","dCalendario","dClassificacao_Export","dGeral","dMoeda","_Medidas","AuxfCotacaoDolar","AuxInflacao","AuxInflacaoMensal","AuxProduto_UF","fPesoCarcacaIBGE_UF","fPesoGeralCarcacaIBGE","fProducaoABPA","fProducao_MAPA","fProj_Precos","fProjecao_DispInterna","fProjecao_Exportacao","fProjecao_Importacao","fProjecao_Producao","AuxAlojamentoFrango","fSCOT","refPPM_BezerrosIBGE","refAPI_PPM_BovinosTotal","refAPI_PPM_SuinosTotal","refAPI_PPM_GalinaceosTotal","fAPI_IBGE_Abate_UF","dParametrosInterpretacao","dComposicaoRebanho","dRegioes","dAbateCategoria","dFaixasInterpretacaoTAF","dDestinoProd","PastaTCC","fPrevisoes","fAvaliacaoModelos","dSeriePrevisao","fProducaoIBGE"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table DateTableTemplate_14dc1f7e-8b49-444e-940c-af248bd850b7
+ref table fCepea
+ref table dCalendario
+ref table LocalDateTable_71aa33be-552a-4a90-aebf-9d8c18f30ec6
+ref table LocalDateTable_5a95d233-5879-4ec5-a98e-770d84e503a8
+ref table LocalDateTable_5b2e8dc0-f225-4559-8d89-38ffa1c8ac4d
+ref table LocalDateTable_d7a1fb6c-9e22-4df6-bbd8-b9800c1e731c
+ref table LocalDateTable_5fa890fc-3b50-4e35-b764-563b74779db4
+ref table LocalDateTable_68b1de98-554d-453f-b06e-05d45730a34a
+ref table LocalDateTable_876bcc3c-a006-4604-a19d-9b0fef4f32b4
+ref table LocalDateTable_f01aa4b6-d559-4915-993d-350e693c45a8
+ref table dMoeda
+ref table _Medidas
+ref table fNoticAgricolasCarnes
+ref table AuxfCotacaoDolar
+ref table fNoticAgricolasGraos
+ref table fAbatesMAPA_SIF
+ref table fAbatesIBGE_UF
+ref table fInformantesIBGE
+ref table fPesoCarcacaIBGE_UF
+ref table dCalendarioIBGE
+ref table fPesoGeralCarcacaIBGE
+ref table fAbastesGeralIBGE(Prévia)
+ref table LocalDateTable_452c579f-afc2-4842-96d7-c5dc846c97cf
+ref table fExportacao_MDIC
+ref table fProducaoABPA
+ref table dClassificacao_Export
+ref table fExportacaoComex
+ref table fImportacaoComex
+ref table dClassificacao_Producao
+ref table LocalDateTable_37d51039-4d10-449a-8df7-37a220ae29ed
+ref table fProjecao_Producao
+ref table AuxAlojamentoFrango
+ref table fSCOT
+ref table LocalDateTable_20fde681-64fc-452d-bf25-6a0adffeb87e
+ref table fProj_Precos
+ref table UF
+ref table fProducao_MAPA
+ref table dGeral
+ref table tEixo
+ref table LocalDateTable_02b86649-c019-4372-b4cc-20ccf172faef
+ref table LocalDateTable_481eba02-5a34-4a58-84ac-d19a38a3f9db
+ref table fProjecao_DispInterna
+ref table LocalDateTable_54eb78ec-6b8b-4d2d-8878-00ddad5bdb5d
+ref table fProjecao_Exportacao
+ref table LocalDateTable_5038a12a-4479-449b-99b7-f8b0c72ff567
+ref table fProjecao_Importacao
+ref table LocalDateTable_f89f9a24-a2d7-4889-ac78-edc4c76b43a8
+ref table UF_Comum
+ref table AuxProduto_UF
+ref table AuxInflacao
+ref table AuxInflacaoMensal
+ref table LocalDateTable_a611d034-290b-4027-9fdb-6a4db237473e
+ref table LocalDateTable_8efecc40-d3a3-4822-aea8-71b5c46191dd
+ref table fAbatesIBGEporCateg
+ref table LocalDateTable_8c7255b3-b376-4892-99cf-4b8d61749bca
+ref table LocalDateTable_f3f55dc5-e346-4479-ab87-8f7dae03fbc6
+ref table fPPM_BezerrosIBGE
+ref table 'Parâmetro Ciclo Pecuário'
+ref table tEixo_CicloPec
+ref table fAPI_IBGE_Abate_UF
+ref table LocalDateTable_64d79050-7228-4889-bc0b-98c258140200
+ref table tParametroPeriodo
+ref table dParametrosInterpretacao
+ref table dComposicaoRebanho
+ref table dRegioes
+ref table dAbateCategoria
+ref table dFaixasInterpretacaoTAF
+ref table dDestinoProd
+ref table fPrevisoes
+ref table fAvaliacaoModelos
+ref table dSeriePrevisao
+ref table LocalDateTable_c0d7f88a-a804-4669-84eb-81eb17cfd33e
+ref table fProducaoIBGE
+
+ref cultureInfo pt-BR
+

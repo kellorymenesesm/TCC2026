@@ -1,0 +1,146 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "fc213959a911ac3c6335",
+  "position": {
+    "x": 0,
+    "y": 83.135158906009508,
+    "z": 4000,
+    "height": 365.79469918644179,
+    "width": 829.96600307832819,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fAPI_IBGE_Abate_UF"
+                    }
+                  },
+                  "Property": "Classificação"
+                }
+              },
+              "queryRef": "fAPI_IBGE_Abate_UF.Classificação",
+              "nativeQueryRef": "Classificação"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fAPI_IBGE_Abate_UF"
+                    }
+                  },
+                  "Property": "Produto"
+                }
+              },
+              "queryRef": "fAPI_IBGE_Abate_UF.Produto",
+              "nativeQueryRef": "Produto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dCalendarioIBGE"
+                    }
+                  },
+                  "Property": "Ano"
+                }
+              },
+              "queryRef": "Sum(dCalendarioIBGE.Ano)",
+              "nativeQueryRef": "Ano"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dCalendarioIBGE"
+                    }
+                  },
+                  "Property": "Chave"
+                }
+              },
+              "queryRef": "dCalendarioIBGE.Chave",
+              "nativeQueryRef": "Chave"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fAPI_IBGE_Abate_UF"
+                    }
+                  },
+                  "Property": "Chave"
+                }
+              },
+              "queryRef": "fAPI_IBGE_Abate_UF.Chave",
+              "nativeQueryRef": "Chave1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dCalendarioIBGE"
+                    }
+                  },
+                  "Property": "NomeMes"
+                }
+              },
+              "queryRef": "dCalendarioIBGE.NomeMes",
+              "nativeQueryRef": "NomeMes"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fAPI_IBGE_Abate_UF"
+                        }
+                      },
+                      "Property": "Valor_Cabecas"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fAPI_IBGE_Abate_UF.Valor_Cabecas)",
+              "nativeQueryRef": "Soma de Valor_Cabecas"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fAPI_IBGE_Abate_UF"
+                        }
+                      },
+                      "Property": "Valor_Peso_Carcaca"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fAPI_IBGE_Abate_UF.Valor_Peso_Carcaca)",
+              "nativeQueryRef": "Soma de Valor_Peso_Carcaca"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

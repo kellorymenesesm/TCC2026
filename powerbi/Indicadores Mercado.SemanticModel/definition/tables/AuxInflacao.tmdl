@@ -1,0 +1,46 @@
+table AuxInflacao
+	lineageTag: 9c711637-4860-4223-b88c-3e530c7f81fe
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 65c588b1-3368-4978-9ff7-bda91e1d62d4
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Acumulado 12 meses'
+		dataType: double
+		lineageTag: 24b7985e-1aa9-41fd-b7db-f2d33a7b739e
+		summarizeBy: sum
+		sourceColumn: Acumulado 12 meses
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Tipo
+		dataType: string
+		lineageTag: 53d8d83a-9f1a-4b4b-8cc2-a6700fefd5a3
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AuxInflacao = m
+		mode: import
+		queryGroup: Auxiliares
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="AuxInflacao"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

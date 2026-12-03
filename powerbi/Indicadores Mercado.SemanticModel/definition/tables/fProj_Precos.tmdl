@@ -1,0 +1,126 @@
+table fProj_Precos
+	lineageTag: 615b2ca2-62bc-403e-b6a9-b16914d9c822
+
+	column 'Data Captura'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 780838e0-11a9-4874-a43f-4c85bf696813
+		summarizeBy: none
+		sourceColumn: Data Captura
+
+		variation Variation
+			isDefault
+			relationship: 4973b393-e791-42c0-be82-a8e45b2a862d
+			defaultHierarchy: LocalDateTable_8efecc40-d3a3-4822-aea8-71b5c46191dd.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Mês
+		dataType: string
+		lineageTag: 687b0c89-bb91-4c9f-92a7-ef35376ff0f3
+		summarizeBy: none
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: d360ad45-8e6c-40de-8ba5-1c5f26c07fca
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: 96cb779a-4754-488e-a983-8ebce20bca99
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Preço
+		dataType: double
+		lineageTag: 0ba5f765-61c2-4633-881f-c8adb5bee508
+		summarizeBy: sum
+		sourceColumn: Preço
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Classificação
+		dataType: string
+		lineageTag: 86db421e-c858-4128-b508-19571ec2ebed
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: abcd3576-9ac7-4b48-81e8-45b6b53bf9c2
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Fonte
+		dataType: string
+		lineageTag: 8bb82cb4-864d-42c6-b456-66953f025310
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubClassificação
+		dataType: string
+		lineageTag: 93c71f2c-a104-4673-be4b-eedf23b57ece
+		summarizeBy: none
+		sourceColumn: SubClassificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Fonte'
+		dataType: string
+		lineageTag: 7778ef12-d17b-4e5a-a636-add3cd8f46ac
+		summarizeBy: none
+		sourceColumn: Tipo de Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Natureza
+		dataType: string
+		lineageTag: 6075704f-3dbe-40e0-a259-525392a808e0
+		summarizeBy: none
+		sourceColumn: Natureza
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: 1de4263f-08ef-49a8-91b0-04be09390c75
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fProj_Precos = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="fProj_Precos"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

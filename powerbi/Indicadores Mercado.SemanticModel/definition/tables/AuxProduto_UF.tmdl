@@ -1,0 +1,41 @@
+table AuxProduto_UF
+	lineageTag: 297dde33-d34e-4811-9b25-0622b639dd26
+
+	column UF
+		dataType: string
+		lineageTag: 4d8879e2-67cc-4a8b-a56a-7036f759b263
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: 5e00f96a-edfd-42f9-98d4-6fb9f5ff8431
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Fonte'
+		dataType: string
+		lineageTag: 7bed66cf-f9b4-4f9a-ba1d-b7186f0f60f1
+		summarizeBy: none
+		sourceColumn: Tipo de Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AuxProduto_UF = m
+		mode: import
+		queryGroup: Auxiliares
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="AuxProduto_UF"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

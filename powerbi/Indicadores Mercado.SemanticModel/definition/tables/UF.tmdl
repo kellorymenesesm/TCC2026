@@ -1,0 +1,39 @@
+table UF
+	lineageTag: d992464c-98fb-4da7-82a7-d53f564dba85
+
+	column UF
+		lineageTag: 1ff0206b-618a-430a-8446-4c7879e52829
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [UF]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition UF = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE(
+				    "UF", STRING,
+				    {
+				        {"MT"},
+				        {"MG"},
+				        {"SP"},
+				        {"PR"},
+				        {"RS"},
+				        {"SC"},
+				        {"GO"},
+				        {"MS"},
+				        {"BA"},
+				        {"PA"},
+				        {"RO"},
+				        {"TO"},
+				        {"MA"},
+				        {"ES"},
+				        {"PE"}
+				    }
+				) 
+				```
+
+	annotation PBI_Id = 3466856d1161438e91eba8d8646c1cf6
+

@@ -1,0 +1,196 @@
+table fNoticAgricolasGraos
+	lineageTag: 208a0b1e-2b26-44d8-bfbb-bccbf8ea0b3a
+
+	column Valor
+		dataType: double
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: c946a3dc-2703-43eb-a48d-6b7ea5c29cf0
+		summarizeBy: sum
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Fonte
+		dataType: string
+		lineageTag: a7cea43c-faf7-478a-a243-55b251ddd4c7
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Fechamento'
+		dataType: dateTime
+		formatString: d/m/yy
+		lineageTag: 36068e83-acb0-4109-8938-bff18609968b
+		summarizeBy: none
+		sourceColumn: Data Fechamento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Classificação
+		dataType: string
+		lineageTag: 609dd0c1-f0b9-4999-bfc3-954e2a682719
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column UM
+		dataType: string
+		lineageTag: e5fa32ce-18d5-42a2-bf50-021ae4fcc143
+		summarizeBy: none
+		sourceColumn: UM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Conversor
+		dataType: double
+		lineageTag: ff83dc98-bf12-417c-a5d6-3f6ee554fba2
+		summarizeBy: sum
+		sourceColumn: Conversor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Estado
+		dataType: string
+		lineageTag: 4cfd86fd-7461-4181-9657-a87d08034d9a
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: a94d4d24-024b-4bbb-806e-1db8b3f3392f
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contrato
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bf8331f9-be07-470d-9e24-2fdd9eb5a0ce
+		summarizeBy: none
+		sourceColumn: Contrato
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CotacaoDolar
+		dataType: double
+		lineageTag: 7e985fee-c165-4b11-9be0-4a0939e3113a
+		summarizeBy: sum
+		sourceColumn: CotacaoDolar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Região = IF([UF]="PR","Sul", IF([UF]="SC","Sul", IF([UF]="RS","Sul", IF([UF]="SP","Sudeste", IF([UF]="RJ","Sudeste", IF([UF]="MG","Sudeste", IF([UF]="ES","Sudeste", IF([UF]="MS","Centro-Oeste",IF([UF]="MT","Centro-Oeste", IF([UF]="GO","Centro-Oeste", IF([UF]="DF","Centro-Oeste",IF([UF]="AL","Nordeste", IF([UF]="CE","Nordeste", IF([UF]="BA","Nordeste", IF([UF]="MA","Nordeste", IF([UF]="PB","Nordeste", IF([UF]="PE","Nordeste", IF([UF]="PI","Nordeste", IF([UF]="RN","Nordeste", IF([UF]="SE","Nordeste", IF([UF]="AM","Norte", IF([UF]="AP","Norte", IF([UF]="AC","Norte", IF([UF]="PA","Norte", IF([UF]="RO","Norte", IF([UF]="RR","Norte", IF([UF]="TO","Norte", IF([UF]="EUA","Chicago"  ))))))))))))))))))))))))))))
+		lineageTag: 038c15e1-d1ee-4d45-8768-5ca9f364ae2c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContagemDias = RANKX(ALL(fNoticAgricolasGraos),fNoticAgricolasGraos[Data Fechamento],,ASC,Dense)
+		formatString: 0
+		lineageTag: 255f8209-ba0b-45ae-ba52-f7b9e7d33344
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preço uni' = DIVIDE([Valor],[Conversor])
+		formatString: 0
+		lineageTag: 9cfbffa6-0e64-4cdf-98fd-87a8a74cbe55
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Produto/UF = [Produto] &"/"&[UF]
+		lineageTag: 7b391742-5aa2-45bb-815b-a247dbd37612
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produdo/UM = [Produto] & "/" & [UM]
+		lineageTag: a1223cd6-fb9b-4288-90ff-ee8a1b75e806
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor US$'
+		dataType: double
+		lineageTag: 6cf80f8a-ff75-4dfe-bc97-ebf6ded4c4ea
+		summarizeBy: sum
+		sourceColumn: Valor US$
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SubClassificação
+		dataType: string
+		lineageTag: bafc312d-4881-4b90-817b-19d5e82c1857
+		summarizeBy: none
+		sourceColumn: SubClassificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: b92bcc1a-c278-4ec4-9e99-08ca57d7d019
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Fonte'
+		dataType: string
+		lineageTag: 45c29da1-c91a-4794-bf63-76c7b758f249
+		summarizeBy: none
+		sourceColumn: Tipo de Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Natureza
+		dataType: string
+		lineageTag: c539654e-0112-4790-a133-56cdbd44888d
+		summarizeBy: none
+		sourceColumn: Natureza
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: 0760dc46-92da-4a5e-baa6-cf3f76279e4f
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fNoticAgricolasGraos = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="fNoticAgricolasGraos"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,24 @@
+table UF_Comum
+	lineageTag: 4d6be1c0-a383-40f5-9bdb-09627848fe74
+
+	column UF
+		lineageTag: ba2513f9-8efc-47a8-a39d-0a62a9101789
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: fProj_Precos[UF]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition UF_Comum = calculated
+		mode: import
+		source = ```
+				
+				INTERSECT(
+				    DISTINCT(fProj_Precos[UF]),
+				    DISTINCT(fNoticAgricolasCarnes[UF])
+				)
+				
+				```
+
+	annotation PBI_Id = d848d03683b240b9bc23db56a12731dc
+

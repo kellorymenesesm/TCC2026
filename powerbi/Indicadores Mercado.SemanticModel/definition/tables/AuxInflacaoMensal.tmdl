@@ -1,0 +1,38 @@
+table AuxInflacaoMensal
+	lineageTag: 9c5b0759-79d6-4ec5-a452-5e2e51cc2790
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7be0ca27-f42a-4247-b52a-e50701476f43
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Inflação Mensal'
+		dataType: double
+		lineageTag: 0d6d8c45-34d0-4582-8278-79778dd2c0ef
+		summarizeBy: sum
+		sourceColumn: Inflação Mensal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition AuxInflacaoMensal = m
+		mode: import
+		queryGroup: Auxiliares
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="AuxInflacaoMensal"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

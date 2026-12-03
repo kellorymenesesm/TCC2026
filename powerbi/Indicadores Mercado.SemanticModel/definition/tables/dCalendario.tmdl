@@ -1,0 +1,609 @@
+table dCalendario
+	lineageTag: 23985fb2-052d-409d-b8cd-ce811ad853bf
+
+	column Índice
+		dataType: int64
+		formatString: 0
+		lineageTag: a8adac06-9eb5-4017-9dd7-f79a044def8f
+		summarizeBy: sum
+		sourceColumn: Índice
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: b70e440f-b249-4033-b2e6-cf4d44881b52
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Variation
+			isDefault
+			relationship: d449529b-5a9e-4a6e-aa8c-187fe93412de
+			defaultHierarchy: LocalDateTable_a611d034-290b-4027-9fdb-6a4db237473e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Dia do Mês'
+		dataType: int64
+		formatString: 0
+		lineageTag: 56971fd1-9eb5-4afa-9440-d2f126d79e49
+		summarizeBy: sum
+		sourceColumn: Dia do Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia do Ano'
+		dataType: int64
+		formatString: 0
+		lineageTag: 69508b41-ef9a-466e-b2c0-5883a36c3a50
+		summarizeBy: sum
+		sourceColumn: Dia do Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dias até Agora'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5cd44894-99dd-4dda-b44f-171751de8bce
+		summarizeBy: sum
+		sourceColumn: Dias até Agora
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da Semana'
+		dataType: int64
+		formatString: 0
+		lineageTag: 004d5932-7a87-4be1-904a-9500176b27cc
+		summarizeBy: sum
+		sourceColumn: Dia da Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Dia da Semana'
+		dataType: string
+		lineageTag: e976504c-0553-4847-be11-f2fc274ab68f
+		summarizeBy: none
+		sourceColumn: Nome do Dia da Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Curto do Dia da Semana'
+		dataType: string
+		lineageTag: 5528148f-4557-4db4-8296-2b8ee915c8eb
+		summarizeBy: none
+		sourceColumn: Nome Curto do Dia da Semana
+		sortByColumn: 'Dia da Semana'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Iniciais do Nome do Dia da Semana'
+		dataType: string
+		lineageTag: 063c8c47-9f28-46e7-a7bf-ba90f93cc2aa
+		summarizeBy: none
+		sourceColumn: Iniciais do Nome do Dia da Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semana
+		dataType: int64
+		formatString: 0
+		lineageTag: 2481c66a-18f9-4374-9bc3-62205de541b5
+		summarizeBy: sum
+		sourceColumn: Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Início da Semana'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3d1d4b1c-098f-4c56-b061-f416c747f3f9
+		summarizeBy: none
+		sourceColumn: Início da Semana
+
+		variation Variation
+			isDefault
+			relationship: a4a097fa-11bf-42ba-bdfa-fd74f81f1bef
+			defaultHierarchy: LocalDateTable_71aa33be-552a-4a90-aebf-9d8c18f30ec6.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fim da Semana'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 119cf8c5-600d-4e0c-b761-bfbc1b40196a
+		summarizeBy: none
+		sourceColumn: Fim da Semana
+
+		variation Variation
+			isDefault
+			relationship: 532104d1-b0b9-4c48-b9c3-d4f55d4f945e
+			defaultHierarchy: LocalDateTable_5a95d233-5879-4ec5-a98e-770d84e503a8.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Semanas até Agora'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f05379d-988e-4b1d-83bd-8b9a7dc82058
+		summarizeBy: sum
+		sourceColumn: Semanas até Agora
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Índice da Semana'
+		dataType: int64
+		formatString: 0
+		lineageTag: fd54e026-d770-4b7e-8a2a-c55c4861b977
+		summarizeBy: sum
+		sourceColumn: Índice da Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Semana'
+		dataType: string
+		lineageTag: c8cce421-098d-49ea-87e0-4af8a5704d8a
+		summarizeBy: none
+		sourceColumn: Ano Semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: int64
+		formatString: 0
+		lineageTag: fcf4ed7a-e01b-460b-ab69-ffd90783e842
+		summarizeBy: none
+		sourceColumn: Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Mês'
+		dataType: string
+		lineageTag: 9605dd14-f48f-42e2-82b1-ee1c28ae2078
+		summarizeBy: none
+		sourceColumn: Nome do Mês
+		sortByColumn: Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Curto do Mês'
+		dataType: string
+		lineageTag: f8458849-f6d8-469e-a8b4-9fd1f3a5e165
+		summarizeBy: none
+		sourceColumn: Nome Curto do Mês
+		sortByColumn: Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Iniciais do Nome do Mês'
+		dataType: string
+		lineageTag: a1f1fc2f-5614-4aaf-ab9c-2c0f6a78ab60
+		summarizeBy: none
+		sourceColumn: Iniciais do Nome do Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Ano'
+		dataType: string
+		lineageTag: 7737314e-7e6c-45f1-b3d1-572d2324c891
+		summarizeBy: none
+		sourceColumn: Mês Ano
+		sortByColumn: 'Início do Mês'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Início do Mês'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 643c7151-0261-4d89-81e8-8b222c43e432
+		summarizeBy: none
+		sourceColumn: Início do Mês
+
+		variation Variation
+			isDefault
+			relationship: 12adcba2-eadd-4764-a021-05224f629390
+			defaultHierarchy: LocalDateTable_5b2e8dc0-f225-4559-8d89-38ffa1c8ac4d.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fim do Mês'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: beb88c85-e61b-4342-9e5c-5940c6121200
+		summarizeBy: none
+		sourceColumn: Fim do Mês
+
+		variation Variation
+			isDefault
+			relationship: 5ba73162-ae71-4af8-a520-1e7844fbbc88
+			defaultHierarchy: LocalDateTable_d7a1fb6c-9e22-4df6-bbd8-b9800c1e731c.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Índice do Mês'
+		dataType: int64
+		formatString: 0
+		lineageTag: f5eac045-154f-496c-8539-765fd2100a83
+		summarizeBy: sum
+		sourceColumn: Índice do Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meses até Agora'
+		dataType: int64
+		formatString: 0
+		lineageTag: 67060484-6a52-48f8-985c-5e804640ec62
+		summarizeBy: sum
+		sourceColumn: Meses até Agora
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: e1b1e7c9-a8e8-4316-a249-9178fea63ed1
+		summarizeBy: sum
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Trimestre'
+		dataType: string
+		lineageTag: cdceafb3-e0f8-4add-8b85-26a36718d68a
+		summarizeBy: none
+		sourceColumn: Nome do Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trimestre Ano'
+		dataType: string
+		lineageTag: 6a1a3f9f-7df9-4801-bcc3-ef2f0221bf37
+		summarizeBy: none
+		sourceColumn: Trimestre Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Início do Trimestre'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 53eef224-c696-4853-a0f8-58040c08746e
+		summarizeBy: none
+		sourceColumn: Início do Trimestre
+
+		variation Variation
+			isDefault
+			relationship: 1a6cf4d4-5cc5-4a42-adf4-613d2ada9ce2
+			defaultHierarchy: LocalDateTable_5fa890fc-3b50-4e35-b764-563b74779db4.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Final do Trimestre'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1b3e0238-7e58-45e7-ad64-f188430f475f
+		summarizeBy: none
+		sourceColumn: Final do Trimestre
+
+		variation Variation
+			isDefault
+			relationship: 3578e1b0-f3e5-4d4f-8f3b-96c55f633be5
+			defaultHierarchy: LocalDateTable_68b1de98-554d-453f-b06e-05d45730a34a.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Índice do Trimestre'
+		dataType: int64
+		formatString: 0
+		lineageTag: 732083c1-c359-4cea-b489-f5146963f5ff
+		summarizeBy: sum
+		sourceColumn: Índice do Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trimestres até Agora'
+		dataType: int64
+		formatString: 0
+		lineageTag: c4ff230c-d1be-4673-ad24-07122c31586a
+		summarizeBy: sum
+		sourceColumn: Trimestres até Agora
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 5cf31054-0e88-4111-8749-3c8aa08769ac
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano ISO'
+		dataType: int64
+		formatString: 0
+		lineageTag: f8d87bf5-1284-4369-983c-25283a42b4c7
+		summarizeBy: sum
+		sourceColumn: Ano ISO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Decrescente'
+		dataType: string
+		lineageTag: 8091ff0a-9d05-4f55-a2d8-0563607d18a5
+		summarizeBy: none
+		sourceColumn: Ano Decrescente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Fiscal'
+		dataType: int64
+		formatString: 0
+		lineageTag: 72154ba5-0f13-436c-93b6-0178fff2ecc5
+		summarizeBy: sum
+		sourceColumn: Ano Fiscal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Início do Ano'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4a42e2a7-990e-4b72-b975-4241783bd9f8
+		summarizeBy: none
+		sourceColumn: Início do Ano
+
+		variation Variation
+			isDefault
+			relationship: 6c828c97-f01f-4b6a-989f-0a466a71e110
+			defaultHierarchy: LocalDateTable_876bcc3c-a006-4604-a19d-9b0fef4f32b4.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fim do Ano'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3d492390-7972-4593-82f2-6a85a5ea8af5
+		summarizeBy: none
+		sourceColumn: Fim do Ano
+
+		variation Variation
+			isDefault
+			relationship: 44c5d039-0d02-49d7-89ad-59d8c1cdae76
+			defaultHierarchy: LocalDateTable_f01aa4b6-d559-4915-993d-350e693c45a8.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Índice do Ano'
+		dataType: int64
+		formatString: 0
+		lineageTag: ae751655-6926-4303-8696-392d60310a51
+		summarizeBy: sum
+		sourceColumn: Índice do Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Anos até Agora'
+		dataType: int64
+		formatString: 0
+		lineageTag: d384818a-595f-4098-bb9f-eac91e93a83c
+		summarizeBy: sum
+		sourceColumn: Anos até Agora
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quinzena do Mês'
+		dataType: int64
+		formatString: 0
+		lineageTag: fd68e934-029e-4087-a9fd-d8ada2490c9f
+		summarizeBy: sum
+		sourceColumn: Quinzena do Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semestre do Ano'
+		dataType: int64
+		formatString: 0
+		lineageTag: e111ab0f-dd91-4e92-b0d5-004731dd0a64
+		summarizeBy: sum
+		sourceColumn: Semestre do Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Feriado
+		dataType: double
+		lineageTag: 9b0865e2-a87c-4f0c-a3ac-c8d4af4abf5c
+		summarizeBy: sum
+		sourceColumn: Feriado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'É Dia Útil'
+		dataType: int64
+		formatString: 0
+		lineageTag: 89215b14-1542-4847-a7ee-1cb86605f830
+		summarizeBy: sum
+		sourceColumn: É Dia Útil
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rótulo Dia Útil'
+		dataType: string
+		lineageTag: 72260e47-1930-400f-ac65-1d9bb88f5623
+		summarizeBy: none
+		sourceColumn: Rótulo Dia Útil
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Relativo'
+		dataType: string
+		lineageTag: a7642fe8-6c76-4fdf-83cf-8e40460a4d6f
+		summarizeBy: none
+		sourceColumn: Ano Relativo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trimestre Relativo'
+		dataType: string
+		lineageTag: e803f25a-7c63-4389-a006-6072ff54e55a
+		summarizeBy: none
+		sourceColumn: Trimestre Relativo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Relativo'
+		dataType: string
+		lineageTag: 15649063-f666-45b6-9009-08c0d0452d1c
+		summarizeBy: none
+		sourceColumn: Mês Relativo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana Relativa'
+		dataType: string
+		lineageTag: 7e1890a5-69c2-4aec-acd5-3b5fbdc943db
+		summarizeBy: none
+		sourceColumn: Semana Relativa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Relativo'
+		dataType: string
+		lineageTag: fdec59c0-ee0a-4bb2-ae16-feb97984cfce
+		summarizeBy: none
+		sourceColumn: Dia Relativo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana do Mês'
+		dataType: int64
+		formatString: 0
+		lineageTag: 494af6a6-7e5a-47e2-9697-18aaad860de8
+		summarizeBy: sum
+		sourceColumn: Semana do Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContagemSemana =
+			
+			RANKX(ALL(dcalendario),dCalendario[Data],,ASC,Dense)
+		formatString: 0
+		lineageTag: 4d386444-0137-4701-a309-906b2fd59995
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoSemana
+		dataType: string
+		lineageTag: b906d40a-c0d1-437d-8b2f-ce7c8660b4df
+		summarizeBy: none
+		sourceColumn: AnoSemana
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Identifica se o período está fechado (de jan/2022 até o mês anterior ao atual)
+	column 'Período Fechado' =
+			
+			-- Identifica se o período está fechado (completo)
+			-- Considera fechado: de 2022-01-01 até o último dia do mês anterior ao atual
+			VAR DataAtual = TODAY()
+			VAR PrimeiroDiaMesAtual = DATE(YEAR(DataAtual), MONTH(DataAtual), 1)
+			VAR UltimoDiaMesAnterior = PrimeiroDiaMesAtual - 1
+			VAR DataMinima = DATE(2022, 1, 1)
+			
+			RETURN
+			IF(
+			    dCalendario[Data] >= DataMinima && dCalendario[Data] <= UltimoDiaMesAnterior,
+			    "Sim",
+			    "Não"
+			)
+		dataType: string
+		lineageTag: 3cbaca28-124f-4bc2-9602-638986c02868
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Retorna TRUE para períodos de 2022 até o mês anterior ao atual (períodos fechados)
+	column 'Filtro Análise (2022-Atual)' =
+			
+			-- Filtro otimizado para análise: 2022 até mês anterior
+			VAR DataAtual = TODAY()
+			VAR PrimeiroDiaMesAtual = DATE(YEAR(DataAtual), MONTH(DataAtual), 1)
+			VAR UltimoDiaMesAnterior = PrimeiroDiaMesAtual - 1
+			VAR DataMinima = DATE(2022, 1, 1)
+			VAR DataReferencia = dCalendario[Data]
+			
+			RETURN
+			DataReferencia >= DataMinima && DataReferencia <= UltimoDiaMesAnterior
+		dataType: boolean
+		lineageTag: 65cd1c1a-17a2-461f-9e24-b6a64e167521
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DT Formatada' = [Data]
+		formatString: d/m/yy
+		lineageTag: 01517339-c670-45b2-aaaf-d491d6b0e439
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 388c968f-f393-496e-86c2-179ac8752400
+			defaultHierarchy: LocalDateTable_f3f55dc5-e346-4479-ab87-8f7dae03fbc6.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column AnoInt = IF(ISERROR(VALUE(dCalendario[Ano Relativo])), BLANK(), INT(dCalendario[Ano Relativo]))
+		formatString: 0
+		lineageTag: a6bce1e9-44f7-431c-b204-99e13d8b86af
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCalendario = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    dCalendario = Fonte{[Schema="analytics",Item="dCalendario"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(dCalendario,{{"Data", type date}, {"Início do Mês", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

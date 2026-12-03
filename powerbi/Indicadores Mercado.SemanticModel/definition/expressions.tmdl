@@ -1,0 +1,106 @@
+expression refPPM_BezerrosIBGE =
+		let
+		    Periodos = "2015|2016|2017|2018|2019|2020|2021|2022|2023|2024",
+		    Fonte = Json.Document(
+		        Web.Contents(
+		            "https://servicodados.ibge.gov.br",
+		            [
+		                RelativePath = "/api/v3/agregados/74/periodos/" & Periodos & "/variaveis/106",
+		                Query = [localidades = "N1[all]", classificacao = "783[2670]"],
+		                Headers = [#"Accept" = "application/json"]
+		            ]
+		        )
+		    )
+		in
+		    Fonte
+	lineageTag: 554546a8-e55d-4c38-992c-b7b95f3fac37
+	queryGroup: AuxIBGE\Referencias
+
+/// IBGE SIDRA PPM Tab.3939 | Bovinos Total [c79/3] via apisidra | 2006 ate AnoAtual-2.
+expression refAPI_PPM_BovinosTotal =
+		let
+		    AnoFim    = Date.Year(DateTime.LocalNow()) - 2,
+		    AnoInicio = 2006,
+		    Periodos  = Text.From(AnoInicio) & "-" & Text.From(AnoFim),
+		    Url       = "https://apisidra.ibge.gov.br/values/t/3939/n1/all/v/105/p/"
+		                & Periodos & "/c79/3",
+		    Raw       = Json.Document(Binary.Buffer(Web.Contents(Url))),
+		    // A API SIDRA retorna lista de registros; o 1o e o cabecalho, restante sao dados
+		    Dados     = List.Skip(Raw, 1),
+		    Tabela    = Table.FromList(Dados, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+		    Expandida = Table.ExpandRecordColumn(Tabela, "Column1",
+		                    {"D3N", "V"},
+		                    {"Ano", "Valor_Str"}),
+		    Tipada    = Table.TransformColumnTypes(
+		                    Table.AddColumn(Expandida, "Valor",
+		                        each try Number.From([Valor_Str]) otherwise -1, type number),
+		                    {{"Ano", Int64.Type}}),
+		    Filtrada  = Table.SelectRows(Tipada, each [Valor] >= 0),
+		    Final     = Table.SelectColumns(
+		                    Table.AddColumn(Table.AddColumn(Table.AddColumn(
+		                        Filtrada,
+		                        "Tipo_Registro", each "Confirmado", type text),
+		                        "Especie",       each "Bovino",      type text),
+		                        "Fonte",         each "IBGE PPM Tab.3939", type text),
+		                    {"Ano", "Valor", "Tipo_Registro", "Especie", "Fonte"})
+		in
+		    Final
+	lineageTag: 7ec45899-a867-430d-abf8-fa37c2082e77
+	queryGroup: AuxIBGE\Referencias
+
+	annotation PBI_ResultType = List
+
+/// IBGE SIDRA PPM Tab.3939 | Efetivo total do rebanho Suino [79-2681] | 2006 ate AnoAtual-2. Periodicidade anual.
+expression refAPI_PPM_SuinosTotal =
+		let
+		    AnoFim = Date.Year(DateTime.LocalNow()) - 2,
+		    AnoInicio = 2006,
+		    Periodos = Text.Combine(List.Transform(List.Numbers(AnoInicio, AnoFim - AnoInicio + 1), each Text.From(_)), "|"),
+		    Fonte = Json.Document(
+		        Web.Contents(
+		            "https://servicodados.ibge.gov.br",
+		            [
+		                RelativePath = "/api/v3/agregados/3939/periodos/" & Periodos & "/variaveis/105",
+		                Query = [localidades = "N1[all]", classificacao = "79[32794]"],
+		                Headers = [#"Accept" = "application/json"]
+		            ]
+		        )
+		    )
+		in
+		    Fonte
+	lineageTag: b24e4796-4327-485f-b9fc-13293b8b821d
+	queryGroup: AuxIBGE\Referencias
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = List
+
+/// IBGE SIDRA PPM Tab.3939 | Efetivo total do rebanho Galinaceos [79-2692] | 2006 ate AnoAtual-2. Periodicidade anual.
+expression refAPI_PPM_GalinaceosTotal =
+		let
+		    AnoFim = Date.Year(DateTime.LocalNow()) - 2,
+		    AnoInicio = 2006,
+		    Periodos = Text.Combine(List.Transform(List.Numbers(AnoInicio, AnoFim - AnoInicio + 1), each Text.From(_)), "|"),
+		    Fonte = Json.Document(
+		        Web.Contents(
+		            "https://servicodados.ibge.gov.br",
+		            [
+		                RelativePath = "/api/v3/agregados/3939/periodos/" & Periodos & "/variaveis/105",
+		                Query = [localidades = "N1[all]", classificacao = "79[2692]"],
+		                Headers = [#"Accept" = "application/json"]
+		            ]
+		        )
+		    )
+		in
+		    Fonte
+	lineageTag: faa46402-8878-470b-9cb0-169642d43a61
+	queryGroup: AuxIBGE\Referencias
+
+expression PastaTCC = "C:\Users\Kelly Meneses\Documents\TCC_2026\Tendencia de Mercado" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: cfc51364-787e-41da-848f-7769cb5d1637
+	queryGroup: Parâmetros
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Text
+

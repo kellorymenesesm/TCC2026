@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9ebdc5a67ca6414183c2",
+  "position": {
+    "x": 10,
+    "y": 314,
+    "z": 1000,
+    "height": 304,
+    "width": 981,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fAPI_IBGE_Abate_UF"
+                    }
+                  },
+                  "Property": "Chave"
+                }
+              },
+              "queryRef": "fAPI_IBGE_Abate_UF.Chave",
+              "nativeQueryRef": "Chave"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fAPI_IBGE_Abate_UF"
+                    }
+                  },
+                  "Property": "Classificação"
+                }
+              },
+              "queryRef": "fAPI_IBGE_Abate_UF.Classificação",
+              "nativeQueryRef": "Classificação"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fAPI_IBGE_Abate_UF"
+                    }
+                  },
+                  "Property": "Produto"
+                }
+              },
+              "queryRef": "fAPI_IBGE_Abate_UF.Produto",
+              "nativeQueryRef": "Produto"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fAPI_IBGE_Abate_UF"
+                        }
+                      },
+                      "Property": "Valor_Cabecas"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fAPI_IBGE_Abate_UF.Valor_Cabecas)",
+              "nativeQueryRef": "Soma de Valor_Cabecas"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fAPI_IBGE_Abate_UF"
+                        }
+                      },
+                      "Property": "Valor_Peso_Carcaca"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fAPI_IBGE_Abate_UF.Valor_Peso_Carcaca)",
+              "nativeQueryRef": "Soma de Valor_Peso_Carcaca"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fAPI_IBGE_Abate_UF"
+                        }
+                      },
+                      "Property": "Peso Médio Carcaça"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fAPI_IBGE_Abate_UF.Peso Médio Carcaça)",
+              "nativeQueryRef": "Soma de Peso Médio Carcaça"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

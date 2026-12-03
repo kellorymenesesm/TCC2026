@@ -1,0 +1,83 @@
+table fProducao_MAPA
+	lineageTag: 2277991e-bc8a-42e9-9d51-b926566d6bbe
+
+	column Mês
+		dataType: int64
+		formatString: 0
+		lineageTag: da6c35a1-467b-45c9-ba62-94e5a4359f81
+		summarizeBy: sum
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 614fdd85-dbd4-4af1-b6fc-1dd063b1b4e9
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: 8fcb6230-4695-47d7-934d-dcaaea2b4bd2
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Área do Produto'
+		dataType: string
+		lineageTag: 6a0d4a3f-e8e7-4463-9aae-5ffc539051e9
+		summarizeBy: none
+		sourceColumn: Área do Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Categoria do Produto'
+		dataType: string
+		lineageTag: f7e9bffa-e212-4029-a2cf-86216dca3c8f
+		summarizeBy: none
+		sourceColumn: Categoria do Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto
+		dataType: string
+		lineageTag: 3a6cf13d-cc8d-4a1b-9a88-de4adf9dde40
+		summarizeBy: none
+		sourceColumn: Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quilogramas
+		dataType: string
+		lineageTag: 0ffebd0e-de79-4afc-b990-fc30ff10b8c2
+		summarizeBy: none
+		sourceColumn: Quilogramas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação
+		dataType: string
+		lineageTag: a96d4390-752c-49f2-8f2b-92115cb6ec85
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fProducao_MAPA = m
+		mode: import
+		queryGroup: Fatos
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="fProducao_MAPA"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

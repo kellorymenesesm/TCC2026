@@ -1,0 +1,57 @@
+table dClassificacao_Export
+	lineageTag: 5f1ad779-1b2c-4af4-a643-e8131418f39d
+
+	column 'Código NCM'
+		dataType: string
+		lineageTag: 78b6e189-3e5a-4ad1-8856-3a58ea552aef
+		summarizeBy: none
+		sourceColumn: Código NCM
+
+		annotation SummarizationSetBy = Automatic
+
+	column NCM
+		dataType: string
+		lineageTag: f29fbd65-20a7-4967-bbe2-c785896a06a1
+		summarizeBy: none
+		sourceColumn: NCM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fonte
+		dataType: string
+		lineageTag: 4b9b2741-7e8d-42d8-925e-191dfd811407
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação
+		dataType: string
+		lineageTag: 70d2f72d-ac03-425c-893f-8b601f9d2ec4
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubClassificação
+		dataType: string
+		lineageTag: 635f45e2-74e4-4c0b-aabb-b6a906e0e2aa
+		summarizeBy: none
+		sourceColumn: SubClassificação
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dClassificacao_Export = m
+		mode: import
+		queryGroup: Dimensões
+		source =
+				let
+				    Fonte = PostgreSQL.Database("localhost:5433", "tendencia_mercado"),
+				    Dados = Fonte{[Schema="analytics",Item="dClassificacao_Export"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

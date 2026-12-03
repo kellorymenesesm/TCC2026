@@ -1,0 +1,56 @@
+/// Parâmetros de referência do ciclo pecuário. Tabela Power Query estática.
+table dParametrosInterpretacao
+	lineageTag: c35d5fa7-1918-45e7-aec9-0cbe71286742
+
+	column Indicador
+		dataType: string
+		lineageTag: b706ce80-c8ce-42e5-b63b-b595000aacfc
+		summarizeBy: none
+		sourceColumn: Indicador
+
+	column Contracao
+		dataType: string
+		lineageTag: 247b65aa-c3b6-4a46-b6f2-745834e6e71a
+		summarizeBy: none
+		sourceColumn: Contracao
+
+	column Expansao
+		dataType: string
+		lineageTag: 61994bf0-f606-4c11-9545-c4b87670551c
+		summarizeBy: none
+		sourceColumn: Expansao
+
+	column CorContracao
+		dataType: string
+		lineageTag: d48fa0c9-b9ac-416d-b9a4-aac9c26403d7
+		summarizeBy: none
+		sourceColumn: CorContracao
+
+	column CorExpansao
+		dataType: string
+		lineageTag: cab112a1-8800-4d98-93a0-2238641a1941
+		summarizeBy: none
+		sourceColumn: CorExpansao
+
+	column Ordem
+		dataType: int64
+		lineageTag: d912b192-044a-4606-a319-d2b0ea53d1e4
+		summarizeBy: none
+		sourceColumn: Ordem
+
+	partition dParametrosInterpretacao = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(
+				        {
+				            {"Rebanho YoY",   "< -2%",  "> 2%",  "#EF4444", "#10B981", 1},
+				            {"Vacas rep. %",  "< 35%",  "> 40%",  "#EF4444", "#10B981", 2},
+				            {"Taxa desfrute", "> 26%",  "< 22%",  "#EF4444", "#10B981", 3},
+				            {"Natalidade",    "< 60%",  "> 65%",  "#EF4444", "#10B981", 4}
+				        },
+				        type table [Indicador=text, Contracao=text, Expansao=text, CorContracao=text, CorExpansao=text, Ordem=Int64.Type]
+				    )
+				in
+				    Source
+
